@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#05070a">
+    <meta name="description" content="Samuel Ayodele (Code With Yomie) — Software Developer, Computer Science Student at FUNAAB, and Full-Stack Builder of Explore FUNAAB, FANDAHOM, and SignalLoop.">
+    <meta property="og:title" content="Samuel Ayodele — Software Developer & Full-Stack Builder">
+    <meta property="og:description" content="300-Level Computer Science student at FUNAAB building production web platforms, distributed APIs, and polished interfaces.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2334d399' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M25 22L13 32l12 10M39 22l12 10-12 10M34 18l-4 28' fill='none' stroke='%2334d399' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <title>Samuel Ayodele — Software Developer &amp; Full-Stack Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="Css/index.css">
+</head>
+<body class="is-loading">
+    <script>
+        document.body.classList.add('js');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.body.classList.remove('is-loading');
+            document.body.classList.add('is-ready');
+        }
+    </script>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="preloader__inner">
+            <div class="preloader__logo">&lt;<span>CodeWithYomie</span> /&gt;</div>
+            <div class="preloader__count" id="preloader-count">000</div>
+            <div class="preloader__bar"><span id="preloader-bar"></span></div>
+        </div>
+    </div>
+
+    <!-- Custom cursor -->
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+
+    <!-- Scroll progress -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Ambient background -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-noise" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="site-header" id="site-header">
+        <nav class="nav container" aria-label="Primary navigation">
+            <a href="#home" class="logo">
+                <span class="logo__mark" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
+                <span>Code With <b>Yomie</b></span>
+            </a>
+
+            <ul class="nav__links" id="nav-menu">
+                <li><a href="#home" class="is-active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Stack</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav__actions">
+                <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Open quick command palette">
+                    <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+                    <span>Quick Jump</span>
+                    <kbd>Ctrl K</kbd>
+                </button>
+                <a href="Ayodele_Samuel_Software_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--ghost">
+                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                    <span>Resume</span>
+                </a>
+                <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="hero__vignette" aria-hidden="true"></div>
+
+            <div class="container hero__grid">
+                <div class="hero__inner">
+                    <div class="status-pill" data-intro style="--d: 40">
+                        <span class="pulse" aria-hidden="true"></span>
+                        <span>Open to <b>SWE &amp; Full-Stack Internships</b></span>
+                    </div>
+
+                    <h1 class="hero__title">
+                        <span class="line"><span style="--d: 120">Samuel</span></span>
+                        <span class="line"><span class="gradient-text" style="--d: 220">Ayodele</span></span>
+                    </h1>
+
+                    <div class="hero__role" data-intro style="--d: 320">
+                        <span class="prompt" aria-hidden="true">&gt;_</span>
+                        <span class="typed" id="typed-role" aria-live="polite">Full-Stack Software Developer</span>
+                        <span class="caret" aria-hidden="true"></span>
+                    </div>
+
+                    <p class="hero__text" data-intro style="--d: 400">
+                        300-Level Computer Science student at <strong>FUNAAB</strong> building production web platforms,
+                        distributed APIs, and polished interfaces—from <strong>Explore FUNAAB</strong> (Next.js + Django)
+                        to real estate and civic campus tools.
+                    </p>
+
+                    <div class="hero__ctas" data-intro style="--d: 480">
+                        <a href="#projects" class="btn btn--primary">
+                            <span>Explore My Work</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="Ayodele_Samuel_Software_Developer_Resume.pdf" download class="btn btn--ghost">
+                            <i class="fa-solid fa-download" aria-hidden="true"></i>
+                            <span>Download Resume</span>
+                        </a>
+                    </div>
+
+                    <div class="hero__meta" data-intro style="--d: 560">
+                        <span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> B.Sc. CS (300L) · FUNAAB</span>
+                        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Abeokuta, Nigeria</span>
+                        <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Next.js · React · Django · Postgres</span>
+                    </div>
+                </div>
+
+                <div class="hero__stage" data-intro style="--d: 180">
+                    <div class="hero__canvas" id="hero-canvas" aria-hidden="true">
+                        <div class="hero__canvas-fallback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+                <span>Scroll</span>
+                <span class="scroll-cue__line" aria-hidden="true"></span>
+            </a>
+        </section>
+
+        <!-- Tech Marquee -->
+        <div class="marquee" id="tech-marquee" aria-label="Technologies used">
+            <button type="button" class="marquee__toggle" id="marquee-toggle" aria-label="Pause technology marquee">
+                <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            </button>
+            <div class="marquee__track">
+                <div class="marquee__item"><img src="https://cdn.simpleicons.org/nextdotjs/ffffff" alt="">Next.js 16</div>
+                <div class="marquee__item"><img src="https://cdn.simpleicons.org/react/61dafb" alt="">React 19</div>
+                <div class="marquee__item"><img src="https://cdn.simpleicons.org/javascript/f7df1e" alt="">JavaScript</div>
+                <div class="marquee__item"><img src="https://cdn.simpleicons.org/tailwindcss/38bdf8" alt="">Tailwind CSS</div>
+                <div class="marquee__item"><img src="https://cdn.simpleicons.org/python/3776ab" alt="">Python</div>
+                <div class="marquee__item"><img src="https://cdn.simpleicons.org/django/44b78b" alt="">Django &amp; DRF</div>
+                <div class="marquee__item"><img src="https://cdn.simpleicons.org/postgresql/4169e1" alt="">PostgreSQL</div>
+                <div class="marquee__item"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" alt="">Node.js</div>
+                <div class="marquee__item"><img src="https://cdn.simpleicons.org/git/f05032" alt="">Git &amp; GitHub</div>
+                <!-- Duplicate for seamless loop -->
+                <div class="marquee__item" aria-hidden="true"><img src="https://cdn.simpleicons.org/nextdotjs/ffffff" alt="">Next.js 16</div>
+                <div class="marquee__item" aria-hidden="true"><img src="https://cdn.simpleicons.org/react/61dafb" alt="">React 19</div>
+                <div class="marquee__item" aria-hidden="true"><img src="https://cdn.simpleicons.org/javascript/f7df1e" alt="">JavaScript</div>
+                <div class="marquee__item" aria-hidden="true"><img src="https://cdn.simpleicons.org/tailwindcss/38bdf8" alt="">Tailwind CSS</div>
+                <div class="marquee__item" aria-hidden="true"><img src="https://cdn.simpleicons.org/python/3776ab" alt="">Python</div>
+                <div class="marquee__item" aria-hidden="true"><img src="https://cdn.simpleicons.org/django/44b78b" alt="">Django &amp; DRF</div>
+                <div class="marquee__item" aria-hidden="true"><img src="https://cdn.simpleicons.org/postgresql/4169e1" alt="">PostgreSQL</div>
+                <div class="marquee__item" aria-hidden="true"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" alt="">Node.js</div>
+                <div class="marquee__item" aria-hidden="true"><img src="https://cdn.simpleicons.org/git/f05032" alt="">Git &amp; GitHub</div>
+            </div>
+        </div>
+
+        <!-- About -->
+        <section id="about">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="eyebrow">01 / About Me</span>
+                    <h2 class="section-title">
+                        The engineer <span class="muted">behind the systems.</span>
+                    </h2>
+                </div>
+
+                <div class="about__grid">
+                    <div class="portrait deck-wrap" data-reveal="left">
+                        <div class="portrait__card" data-tilt>
+                            <div class="portrait__shine" aria-hidden="true"></div>
+                            <div class="deck-stage" id="photo-deck">
+                                <figure class="deck-slide is-active" data-caption="Product Builder · Abeokuta">
+                                    <img src="Images/about-1.jpg" alt="Samuel Ayodele studio portrait">
+                                </figure>
+                                <figure class="deck-slide" data-caption="CS Undergraduate · FUNAAB">
+                                    <img src="Images/about-2.jpg" alt="Samuel Ayodele formal portrait">
+                                </figure>
+                                <figure class="deck-slide" data-caption="Software Developer · @yomie">
+                                    <img src="Images/about-3.jpg" alt="Samuel Ayodele casual portrait">
+                                </figure>
+                            </div>
+                            <div class="portrait__caption">
+                                <div>
+                                    <strong>Samuel Ayodele</strong>
+                                    <span id="deck-caption">Product Builder · Abeokuta</span>
+                                </div>
+                                <span class="mono">@yomie</span>
+                            </div>
+                            <div class="portrait__badge portrait__badge--1">
+                                <i class="fa-solid fa-server" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Full-Stack</strong>
+                                    <small>Next.js + Django</small>
+                                </div>
+                            </div>
+                            <div class="portrait__badge portrait__badge--2">
+                                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                                <div>
+                                    <strong>FUNAAB 300L</strong>
+                                    <small>Computer Science</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="deck-controls">
+                            <div class="deck-dots" id="deck-dots" aria-hidden="true">
+                                <span class="deck-dot is-active"></span>
+                                <span class="deck-dot"></span>
+                                <span class="deck-dot"></span>
+                            </div>
+                            <button type="button" class="deck-next" id="deck-next">
+                                <span id="deck-counter">01 / 03</span>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="about__body" data-reveal="right">
+                        <p class="lead">
+                            I build practical, full-stack web products that solve <em>real-world problems</em>—from database schemas and auth flows down to responsive interfaces.
+                        </p>
+                        <p>
+                            Starting in frontend development, I expanded into backend engineering, relational database architecture, cloud storage, and AI integration. Most recently, I founded and engineered <strong>Explore FUNAAB</strong>, a production split-tier platform serving students, vendors, college presidents, and administrators at my university.
+                        </p>
+                        <p>
+                            Alongside building products like <strong>FANDAHOM</strong> and collaborating on <strong>SignalLoop</strong>, I served as Departmental Welfare Director in FUNAAB's Computer Science Department and continue deepening my CS foundations through Harvard's CS50.
+                        </p>
+
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-num stat__num" data-count="300" data-suffix="L">300L</div>
+                                <div class="stat__label">CS @ FUNAAB</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat__num" data-count="4" data-suffix="+">4+</div>
+                                <div class="stat__label">Platforms Shipped</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat__num" data-count="37">37</div>
+                                <div class="stat__label">DB Tables Engineered</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat__num" data-count="2">2</div>
+                                <div class="stat__label">Frontend Internships</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Bento -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="eyebrow">02 / Technical Stack</span>
+                    <h2 class="section-title">
+                        Tools I ship <span class="muted">production systems with.</span>
+                    </h2>
+                    <p class="section-lead">
+                        A full-stack toolkit spanning modern React/Next.js frontends, Python &amp; Node.js APIs, PostgreSQL databases, and S3-compatible cloud storage.
+                    </p>
+                </div>
+
+                <div class="bento">
+                    <article class="bento__card bento__card--frontend spot" data-reveal>
+                        <div class="bento__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+                        <h3>Frontend Architecture</h3>
+                        <p>Building responsive, accessible interfaces with modern component frameworks, semantic HTML, and expressive CSS.</p>
+                        <div class="chips">
+                            <span class="chip"><img src="https://cdn.simpleicons.org/react/61dafb" alt="">React 19</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/nextdotjs/ffffff" alt="">Next.js 16</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/typescript/3178c6" alt="">TypeScript</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/javascript/f7df1e" alt="">JavaScript (ES6+)</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/threedotjs/ffffff" alt="">Three.js</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/tailwindcss/38bdf8" alt="">Tailwind CSS 4</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/html5/e34f26" alt="">HTML5</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/css/663399" alt="">CSS3</span>
+                            <span class="chip">Recharts</span>
+                        </div>
+                    </article>
+
+                    <article class="bento__card bento__card--backend spot" data-reveal style="--d: 80">
+                        <div class="bento__icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+                        <h3>Backend &amp; APIs</h3>
+                        <p>Designing RESTful services, role-based permissions, and OpenAPI schemas.</p>
+                        <div class="chips">
+                            <span class="chip"><img src="https://cdn.simpleicons.org/python/3776ab" alt="">Python</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/django/44b78b" alt="">Django 5 &amp; DRF</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" alt="">Node.js</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/express/ffffff" alt="">Express</span>
+                            <span class="chip">OpenAPI 3</span>
+                        </div>
+                    </article>
+
+                    <article class="bento__card bento__card--langs spot" data-reveal style="--d: 120">
+                        <div class="bento__icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+                        <h3>Data, Auth &amp; Cloud</h3>
+                        <p>Stateless EdDSA JWT auth, relational schemas, and presigned S3 object storage.</p>
+                        <div class="chips">
+                            <span class="chip"><img src="https://cdn.simpleicons.org/postgresql/4169e1" alt="">Neon Postgres</span>
+                            <span class="chip">SQL</span>
+                            <span class="chip">EdDSA JWT / JWKS</span>
+                            <span class="chip">S3 Storage (boto3)</span>
+                            <span class="chip">Vercel AI SDK</span>
+                        </div>
+                    </article>
+
+                    <article class="bento__card bento__card--tools spot" data-reveal style="--d: 160">
+                        <div class="bento__icon"><i class="fa-solid fa-terminal" aria-hidden="true"></i></div>
+                        <h3>Languages &amp; Workflow</h3>
+                        <p>Version control, deployment pipelines, and multi-language problem solving.</p>
+                        <div class="chips">
+                            <span class="chip"><img src="https://cdn.simpleicons.org/git/f05032" alt="">Git &amp; GitHub</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/php/777bb4" alt="">PHP</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/c/a8b9cc" alt="">C</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/vercel/ffffff" alt="">Vercel</span>
+                            <span class="chip">Render</span>
+                        </div>
+                    </article>
+
+                    <article class="bento__card bento__card--learning spot" data-reveal style="--d: 200">
+                        <div class="bento__icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+                        <h3>Systems Mindset</h3>
+                        <div class="code-window" aria-label="Sample architecture specification">
+                            <div class="code-window__bar">
+                                <i></i><i></i><i></i>
+                                <span>stack.config.js</span>
+                            </div>
+                            <pre><code><span class="tok-k">export const</span> <span class="tok-p">stack</span> = {
+  <span class="tok-f">ui</span>: <span class="tok-s">'Next.js 16 + React 19'</span>,
+  <span class="tok-f">api</span>: <span class="tok-s">'Django 5 + DRF'</span>,
+  <span class="tok-f">auth</span>: <span class="tok-s">'EdDSA JWT / JWKS'</span>,
+  <span class="tok-f">db</span>: <span class="tok-s">'Neon Postgres (37 tables)'</span>
+};</code></pre>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="eyebrow">03 / Selected Work</span>
+                    <h2 class="section-title">
+                        Products built <span class="muted">from zero to deployed.</span>
+                    </h2>
+                    <p class="section-lead">
+                        Real platforms engineered for university communities, real estate discovery, and campus operations.
+                    </p>
+                </div>
+
+                <!-- Flagship Project: Explore FUNAAB -->
+                <article class="feature spot" data-reveal="scale">
+                    <div class="feature__visual">
+                        <div class="feature__float feature__float--1">
+                            <b>Next.js 16</b> · Django 5 DRF
+                        </div>
+                        <div class="feature__float feature__float--2">
+                            <b>37 Tables</b> · EdDSA JWKS
+                        </div>
+
+                        <div class="mock">
+                            <div class="mock__bar">
+                                <i></i><i></i><i></i>
+                                <div class="mock__url">explorefunaab.vercel.app</div>
+                                <div class="mock__tabs" role="tablist" aria-label="Explore FUNAAB architecture views">
+                                    <button type="button" class="mock__tab" role="tab" id="tab-overview" aria-selected="true" tabindex="0">Overview</button>
+                                    <button type="button" class="mock__tab" role="tab" id="tab-auth" aria-selected="false" tabindex="-1">Auth &amp; DB</button>
+                                    <button type="button" class="mock__tab" role="tab" id="tab-storage" aria-selected="false" tabindex="-1">S3 &amp; AI</button>
+                                </div>
+                            </div>
+
+                            <div class="mock__panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+                                <div class="mock__body">
+                                    <div class="mock__hero">
+                                        <div>
+                                            <b>Explore FUNAAB</b>
+                                            <span>Campus Guide · Academics · Market · AI</span>
+                                        </div>
+                                        <div class="mock__search">
+                                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                            <span>Search campus...</span>
+                                        </div>
+                                    </div>
+                                    <div class="mock__map" aria-hidden="true">
+                                        <div class="mock__road mock__road--1"></div>
+                                        <div class="mock__road mock__road--2"></div>
+                                        <div class="mock__road mock__road--3"></div>
+                                        <div class="mock__pin" style="top: 30%; left: 32%;"></div>
+                                        <div class="mock__pin mock__pin--2" style="top: 56%; left: 62%;"></div>
+                                        <div class="mock__pin mock__pin--3" style="top: 24%; left: 72%;"></div>
+                                    </div>
+                                    <div class="mock__list">
+                                        <div class="mock__item">
+                                            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                                            <div><b>Course Materials</b><small>Presigned S3 PDFs</small></div>
+                                        </div>
+                                        <div class="mock__item">
+                                            <i class="fa-solid fa-store" aria-hidden="true"></i>
+                                            <div><b>Campus Market</b><small>Verified Student Vendors</small></div>
+                                        </div>
+                                        <div class="mock__item">
+                                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                                            <div><b>AI Assistant</b><small>Vercel AI SDK + Zod</small></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mock__panel" role="tabpanel" aria-labelledby="tab-auth" hidden>
+                                <div class="arch-panel">
+                                    <div class="arch-flow">
+                                        <div class="arch-node">
+                                            <div><strong>1. Next.js 16 + Neon Auth</strong><span>Email/Password + 6-digit Email OTP</span></div>
+                                            <span class="arch-badge">15m EdDSA JWT</span>
+                                        </div>
+                                        <div class="arch-node">
+                                            <div><strong>2. Django 5 + DRF API</strong><span>Verifies Bearer JWT via public JWKS</span></div>
+                                            <span class="arch-badge">PyJWT / Crypto</span>
+                                        </div>
+                                        <div class="arch-node">
+                                            <div><strong>3. Neon Postgres (37 Tables)</strong><span>neon_auth + public RBAC schemas</span></div>
+                                            <span class="arch-badge">4 User Roles</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mock__panel" role="tabpanel" aria-labelledby="tab-storage" hidden>
+                                <div class="arch-panel">
+                                    <div class="arch-flow">
+                                        <div class="arch-node">
+                                            <div><strong>Public Media Bucket (funaab-public)</strong><span>Direct client upload via 120s presigned POST</span></div>
+                                            <span class="arch-badge">boto3 S3</span>
+                                        </div>
+                                        <div class="arch-node">
+                                            <div><strong>Private Course Vault (explorefunaab)</strong><span>PDF/PPTX/DOCX via 5-min presigned GET URLs</span></div>
+                                            <span class="arch-badge">Signed Access</span>
+                                        </div>
+                                        <div class="arch-node">
+                                            <div><strong>AI Campus Assistant</strong><span>Streaming chat via Vercel AI SDK + Google/Groq</span></div>
+                                            <span class="arch-badge">Zod Validated</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature__body">
+                        <span class="feature__tag"><i class="fa-solid fa-star" aria-hidden="true"></i> Flagship Project</span>
+                        <h3>Explore FUNAAB</h3>
+                        <div class="feature__role">Founder &amp; Full-Stack Developer · 2026 – Present</div>
+                        <p>
+                            A split-tier campus super-app uniting academics, campus navigation, student marketplace, events, and AI assistance for FUNAAB students, vendors, college presidents, and admins.
+                        </p>
+                        <ul class="feature__points">
+                            <li>Next.js 16 + React 19 frontend on Vercel paired with a modular Django 5 + DRF API on Render.</li>
+                            <li>Stateless Neon Auth (Email OTP + 15m EdDSA JWTs verified via JWKS) across 37 Postgres tables.</li>
+                            <li>S3-compatible object storage with 120s presigned POST uploads and 5m presigned GET downloads.</li>
+                            <li>AI Campus Assistant built with Vercel AI SDK, Google/Groq providers, and Zod validation.</li>
+                        </ul>
+                        <div class="tags">
+                            <span>Next.js 16</span>
+                            <span>React 19</span>
+                            <span>Tailwind CSS 4</span>
+                            <span>Django 5 / DRF</span>
+                            <span>Neon Postgres</span>
+                            <span>EdDSA JWT</span>
+                            <span>S3 Storage</span>
+                            <span>Vercel AI SDK</span>
+                        </div>
+                        <div class="feature__links">
+                            <a href="https://explorefunaab.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--primary">
+                                <span>Live App</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                            <button type="button" class="link-arrow" data-case="explorefunaab">
+                                <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                                <span>Architecture Case Study</span>
+                            </button>
+                            <a href="https://github.com/samayodelejamb-rgb/Explorefunaab" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                <span>Source</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Secondary Projects Grid -->
+                <div class="projects__grid">
+                    <article class="card spot" data-reveal>
+                        <div class="card__media">
+                            <span class="card__index">02</span>
+                            <img src="Images/fandahom.jpg" alt="FANDAHOM real estate web platform preview" loading="lazy">
+                        </div>
+                        <div class="card__body">
+                            <div class="card__top">
+                                <h3>FANDAHOM</h3>
+                                <span class="card__role">Frontend Lead</span>
+                            </div>
+                            <p>
+                                Real estate web platform enabling users to buy, rent, and sell properties with responsive layouts, accessible listing discovery, and interactive search filters.
+                            </p>
+                            <div class="tags">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                                <span>Git / GitHub</span>
+                            </div>
+                            <div class="card__links">
+                                <a href="https://fandahom.com/" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                                    <span>Live Site</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                                <button type="button" class="link-arrow" data-case="fandahom">
+                                    <span>Details</span>
+                                </button>
+                                <a href="https://github.com/samayodelejamb-rgb" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                    <span>GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card spot" data-reveal style="--d: 100">
+                        <div class="card__media">
+                            <span class="card__index">03</span>
+                            <div class="cover-signal" aria-hidden="true">
+                                <div class="cover-signal__rings">
+                                    <span></span><span></span><span></span>
+                                    <div class="cover-signal__core"><i class="fa-solid fa-tower-broadcast"></i></div>
+                                </div>
+                                <div class="cover-signal__dot" style="top: 26%; left: 24%;"></div>
+                                <div class="cover-signal__dot" style="top: 68%; left: 74%;"></div>
+                                <div class="cover-signal__label">TEAM BYTEFORCE · CAMPUS OPS</div>
+                            </div>
+                        </div>
+                        <div class="card__body">
+                            <div class="card__top">
+                                <h3>SignalLoop</h3>
+                                <span class="card__role">Frontend Developer</span>
+                            </div>
+                            <p>
+                                Team-built campus infrastructure reporting platform where students report facility issues with photos and track fixes while admins triage incidents. Authored the zero-dependency HTML/CSS/JS client integrating with the Flask + PostgreSQL JWT API.
+                            </p>
+                            <div class="tags">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>Vanilla JS</span>
+                                <span>Flask API Integration</span>
+                                <span>JWT Auth</span>
+                            </div>
+                            <div class="card__links">
+                                <button type="button" class="link-arrow" data-case="signalloop">
+                                    <span>Contribution Details</span>
+                                </button>
+                                <a href="https://github.com/samayodelejamb-rgb/signalloop" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                    <span>Repository</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card spot" data-reveal>
+                        <div class="card__media">
+                            <span class="card__index">04</span>
+                            <img src="Images/coupled.png" alt="Coupled AI-assisted PCB design web platform preview" loading="lazy">
+                        </div>
+                        <div class="card__body">
+                            <div class="card__top">
+                                <h3>Coupled</h3>
+                                <span class="card__role">Frontend &amp; 3D Web</span>
+                            </div>
+                            <p>
+                                AI-assisted PCB design platform featuring a scroll-choreographed Three.js 3D circuit board stage, light/dark theme system, and workflow modes for KiCad placement and routing.
+                            </p>
+                            <div class="tags">
+                                <span>React 19</span>
+                                <span>TypeScript</span>
+                                <span>Three.js</span>
+                                <span>Tailwind CSS 4</span>
+                                <span>Vite</span>
+                            </div>
+                            <div class="card__links">
+                                <button type="button" class="link-arrow" data-case="coupled">
+                                    <span>Architecture Details</span>
+                                </button>
+                                <a href="https://github.com/samayodelejamb-rgb/coupled" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                    <span>GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card spot" data-reveal style="--d: 100">
+                        <div class="card__media">
+                            <span class="card__index">05</span>
+                            <img src="Images/Codved simple static website - Google Chrome 8_29_2026 12_02_15 PM.png" alt="DevConnect developer collaboration website preview" loading="lazy">
+                        </div>
+                        <div class="card__body">
+                            <div class="card__top">
+                                <h3>DevConnect</h3>
+                                <span class="card__role">Frontend Developer</span>
+                            </div>
+                            <p>
+                                Developer community showcase interface built to help builders share projects, highlight technical skills, and collaborate on ideas.
+                            </p>
+                            <div class="tags">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                                <span>Responsive UI</span>
+                            </div>
+                            <div class="card__links">
+                                <button type="button" class="link-arrow" data-case="devconnect">
+                                    <span>Details</span>
+                                </button>
+                                <a href="https://github.com/samayodelejamb-rgb" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                    <span>GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="eyebrow">04 / Experience</span>
+                    <h2 class="section-title">
+                        Where I've built <span class="muted">&amp; led.</span>
+                    </h2>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline__line" aria-hidden="true"><span></span></div>
+
+                    <article class="job spot" data-reveal>
+                        <div class="job__dot" aria-hidden="true"></div>
+                        <div class="job__head">
+                            <div>
+                                <h3>Founder &amp; Full-Stack Developer</h3>
+                                <a href="https://explorefunaab.vercel.app" target="_blank" rel="noopener noreferrer" class="job__org">
+                                    Explore FUNAAB <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <span class="job__date">2026 – Present</span>
+                        </div>
+                        <ul>
+                            <li>Architected and deployed a split-tier Next.js 16 + Django 5 DRF platform serving students, vendors, college presidents, and admins.</li>
+                            <li>Implemented EdDSA JWT authentication with Neon Auth, a 37-table Postgres database, presigned S3 object storage, and an AI Campus Assistant.</li>
+                        </ul>
+                        <div class="tags">
+                            <span>Next.js 16</span>
+                            <span>React 19</span>
+                            <span>Django / DRF</span>
+                            <span>Neon Postgres</span>
+                            <span>S3 Storage</span>
+                        </div>
+                    </article>
+
+                    <article class="job spot" data-reveal>
+                        <div class="job__dot" aria-hidden="true"></div>
+                        <div class="job__head">
+                            <div>
+                                <h3>Frontend Developer &amp; Lead</h3>
+                                <a href="https://fandahom.com/" target="_blank" rel="noopener noreferrer" class="job__org">
+                                    FANDAHOM <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <span class="job__date">2026 – Present</span>
+                        </div>
+                        <ul>
+                            <li>Led frontend architecture and responsive UI implementation for a real estate property discovery and listing platform.</li>
+                            <li>Built interactive search, filtering, and client-side workflows while maintaining clean Git/GitHub source control.</li>
+                        </ul>
+                        <div class="tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>Git &amp; GitHub</span>
+                        </div>
+                    </article>
+
+                    <article class="job spot" data-reveal>
+                        <div class="job__dot" aria-hidden="true"></div>
+                        <div class="job__head">
+                            <div>
+                                <h3>Frontend Developer (Team Project)</h3>
+                                <a href="https://github.com/samayodelejamb-rgb/signalloop" target="_blank" rel="noopener noreferrer" class="job__org">
+                                    SignalLoop · Team Byteforce <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <span class="job__date">2026</span>
+                        </div>
+                        <ul>
+                            <li>Developed the zero-dependency HTML, CSS, and JavaScript frontend for campus infrastructure issue reporting and admin triage.</li>
+                            <li>Integrated student/admin views, incident photo uploads, and session-managed JWT auth with the team's Flask + PostgreSQL API.</li>
+                        </ul>
+                        <div class="tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>Vanilla JS</span>
+                            <span>REST &amp; JWT</span>
+                        </div>
+                    </article>
+
+                    <article class="job spot" data-reveal>
+                        <div class="job__dot" aria-hidden="true"></div>
+                        <div class="job__head">
+                            <div>
+                                <h3>Frontend Developer Intern</h3>
+                                <a href="https://codveda.com/" target="_blank" rel="noopener noreferrer" class="job__org">
+                                    Codveda Technologies &amp; Oasis Infobyte <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <span class="job__date">2026</span>
+                        </div>
+                        <ul>
+                            <li>Completed consecutive frontend development internships, delivering responsive layouts and interactive web components.</li>
+                            <li>Applied modern CSS grid/flexbox systems, DOM scripting, and Git workflows across practical client-side deliverables.</li>
+                        </ul>
+                        <div class="tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>Git</span>
+                        </div>
+                    </article>
+
+                    <article class="job spot" data-reveal>
+                        <div class="job__dot" aria-hidden="true"></div>
+                        <div class="job__head">
+                            <div>
+                                <h3>Departmental Welfare Director</h3>
+                                <a href="https://funaab.edu.ng/" target="_blank" rel="noopener noreferrer" class="job__org">
+                                    Computer Science Department, FUNAAB <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <span class="job__date">2025 – 2026</span>
+                        </div>
+                        <ul>
+                            <li>Represented student welfare interests and coordinated with departmental leadership on support initiatives for CS undergraduates.</li>
+                        </ul>
+                        <div class="tags">
+                            <span>Leadership</span>
+                            <span>Coordination</span>
+                            <span>Communication</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Learning -->
+        <section id="education">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="eyebrow">05 / Education</span>
+                    <h2 class="section-title">
+                        Academic foundation <span class="muted">&amp; continuous learning.</span>
+                    </h2>
+                </div>
+
+                <div class="edu__grid">
+                    <article class="edu spot" data-reveal>
+                        <div class="edu__top">
+                            <div>
+                                <h3>B.Sc. Computer Science</h3>
+                                <h4>Federal University of Agriculture, Abeokuta (FUNAAB)</h4>
+                            </div>
+                            <div class="edu__icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+                        </div>
+                        <p>
+                            300-Level undergraduate focusing on software engineering, algorithms, data structures, database systems, and full-stack web technologies.
+                        </p>
+                        <div class="tags">
+                            <span>300 Level</span>
+                            <span>Expected 2028</span>
+                            <span>Abeokuta, Nigeria</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress__label">
+                                <span>Degree Progress</span>
+                                <span>300L / 400L</span>
+                            </div>
+                            <div class="progress__track">
+                                <div class="progress__fill" style="--value: 65%;"></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="edu spot" data-reveal style="--d: 100">
+                        <div class="edu__top">
+                            <div>
+                                <h3>CS50's Introduction to Computer Science</h3>
+                                <h4>Harvard University</h4>
+                            </div>
+                            <div class="edu__icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></div>
+                        </div>
+                        <p>
+                            Completed computer science coursework strengthening core problem solving across C, Python, SQL, memory, algorithms, data structures, and web development.
+                        </p>
+                        <div class="tags">
+                            <span>C</span>
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>Algorithms</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress__label">
+                                <span>Course Status</span>
+                                <span>Completed</span>
+                            </div>
+                            <div class="progress__track">
+                                <div class="progress__fill" style="--value: 100%;"></div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <span class="eyebrow">06 / Contact</span>
+                </div>
+
+                <h2 class="contact__big" data-reveal>
+                    Let's build something<br>
+                    <a href="mailto:Samayodelejamb@gmail.com">
+                        <span class="gradient-text">remarkable</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </h2>
+
+                <div class="contact__grid">
+                    <div class="contact__info" data-reveal="left">
+                        <p>
+                            Open to software engineering internships, frontend &amp; full-stack opportunities, and ambitious product collaborations.
+                        </p>
+
+                        <div class="contact-row spot">
+                            <div class="contact-row__icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></div>
+                            <div>
+                                <small>Email</small>
+                                <a href="mailto:Samayodelejamb@gmail.com">Samayodelejamb@gmail.com</a>
+                            </div>
+                            <button type="button" class="copy-btn" id="copy-email" aria-label="Copy email address">
+                                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+
+                        <div class="contact-row spot">
+                            <div class="contact-row__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <small>Phone</small>
+                                <a href="tel:+2347079971631">07079971631</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-row spot">
+                            <div class="contact-row__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <small>Location</small>
+                                <span>Abeokuta, Ogun State, Nigeria</span>
+                            </div>
+                        </div>
+
+                        <div class="socials">
+                            <a href="https://github.com/samayodelejamb-rgb" target="_blank" rel="noopener noreferrer" class="social" aria-label="GitHub">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/samuel-ayodele-408a1432b/" target="_blank" rel="noopener noreferrer" class="social" aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://x.com/codewithyomie?s=11" target="_blank" rel="noopener noreferrer" class="social" aria-label="X">
+                                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.instagram.com/codewithyomie?evlk=emh1bW5rYTZvMzds&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social" aria-label="Instagram">
+                                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.tiktok.com/@codewithyomie?_r=1&_t=ZS-9CA4L1ibIGX" target="_blank" rel="noopener noreferrer" class="social" aria-label="TikTok">
+                                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.facebook.com/profile.php?id=61585043084856&mibextid=wwXIfr&mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <form class="form spot" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-reveal="right">
+                        <input type="hidden" name="access_key" id="web3forms-key" value="baad978a-1efe-48be-b223-154dc54e4a64">
+                        <input type="hidden" name="from_name" value="Code With Yomie Portfolio">
+                        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off">
+
+                        <div class="form__row">
+                            <div class="field">
+                                <input type="text" id="name" name="name" placeholder=" " required autocomplete="name">
+                                <label for="name">Your Name</label>
+                            </div>
+                            <div class="field">
+                                <input type="email" id="email" name="email" placeholder=" " required autocomplete="email">
+                                <label for="email">Your Email</label>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <input type="text" id="subject" name="subject" placeholder=" " required>
+                            <label for="subject">Subject</label>
+                        </div>
+
+                        <div class="field">
+                            <textarea id="message" name="message" placeholder=" " required></textarea>
+                            <label for="message">Tell me about your project or opportunity</label>
+                        </div>
+
+                        <div class="form__foot">
+                            <span class="form__note">Sends directly to my inbox — replies within 24h.</span>
+                            <button type="submit" class="btn btn--primary" id="contact-submit">
+                                <span>Send Message</span>
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div class="form__status" id="form-status" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <a href="#home" class="logo">
+                        <span class="logo__mark" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
+                        <span>Code With <b>Yomie</b></span>
+                    </a>
+                    <p>
+                        Software Developer &amp; CS Student at FUNAAB. Turning ideas into fast, reliable web platforms.
+                    </p>
+                </div>
+
+                <ul class="footer__nav">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Stack</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="Ayodele_Samuel_Software_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a></li>
+                    <li><a href="Ayodele_Samuel_Comprehensive_CV.pdf" target="_blank" rel="noopener noreferrer">Full CV PDF</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__bottom">
+                <span>&copy; 2026 Samuel Ayodele. Built with precision.</span>
+                <a href="#home" class="back-top">
+                    <span>Back to top</span>
+                    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <div class="footer__wordmark" aria-hidden="true">YOMIE</div>
+        </div>
+    </footer>
+
+    <!-- Project Case Study Dialog -->
+    <dialog class="modal" id="case-dialog" closedby="any" aria-labelledby="case-title">
+        <div class="modal__head">
+            <h3 id="case-title">Project Architecture</h3>
+            <button type="button" class="modal__close" data-close-dialog aria-label="Close modal">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="modal__body">
+            <div class="modal__role" id="case-role"></div>
+            <p id="case-summary"></p>
+            <ul class="modal__list" id="case-points"></ul>
+            <div class="tags" id="case-tags"></div>
+            <div class="card__links" id="case-links"></div>
+        </div>
+    </dialog>
+
+    <!-- Developer Command Palette Dialog -->
+    <dialog class="modal modal--cmd" id="cmd-dialog" closedby="any" aria-label="Quick command palette">
+        <div class="cmd-search">
+            <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+            <input type="search" id="cmd-input" placeholder="Type a command, section, or action..." autocomplete="off">
+            <button type="button" class="modal__close" data-close-dialog aria-label="Close command palette">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <ul class="cmd-list" id="cmd-list">
+            <li class="cmd-item" data-search="explore funaab project architecture case study">
+                <button type="button" data-cmd="case:explorefunaab">
+                    <span class="cmd-item__left"><i class="fa-solid fa-star" aria-hidden="true"></i> Inspect Explore FUNAAB Architecture</span>
+                    <span class="cmd-item__hint">Case Study</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="signalloop team byteforce frontend">
+                <button type="button" data-cmd="case:signalloop">
+                    <span class="cmd-item__left"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i> View SignalLoop Contribution</span>
+                    <span class="cmd-item__hint">Case Study</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="coupled pcb threejs react typescript 3d">
+                <button type="button" data-cmd="case:coupled">
+                    <span class="cmd-item__left"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Inspect Coupled (3D PCB Web App)</span>
+                    <span class="cmd-item__hint">Case Study</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="resume pdf download software developer">
+                <button type="button" data-cmd="open:Ayodele_Samuel_Software_Developer_Resume.pdf">
+                    <span class="cmd-item__left"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Open Software Developer Resume (PDF)</span>
+                    <span class="cmd-item__hint">1 Page</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="cv curriculum vitae full pdf">
+                <button type="button" data-cmd="open:Ayodele_Samuel_Comprehensive_CV.pdf">
+                    <span class="cmd-item__left"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Open Comprehensive CV (PDF)</span>
+                    <span class="cmd-item__hint">2 Pages</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="copy email contact mail Samayodelejamb">
+                <button type="button" data-cmd="copy:email">
+                    <span class="cmd-item__left"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copy Email Address</span>
+                    <span class="cmd-item__hint">Samayodelejamb@gmail.com</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="about bio story funaab jump">
+                <button type="button" data-cmd="jump:#about">
+                    <span class="cmd-item__left"><i class="fa-regular fa-user" aria-hidden="true"></i> Jump to About Me</span>
+                    <span class="cmd-item__hint">#about</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="skills stack tech nextjs django">
+                <button type="button" data-cmd="jump:#skills">
+                    <span class="cmd-item__left"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Jump to Tech Stack</span>
+                    <span class="cmd-item__hint">#skills</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="projects work explore funaab fandahom signalloop jump">
+                <button type="button" data-cmd="jump:#projects">
+                    <span class="cmd-item__left"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Jump to Projects</span>
+                    <span class="cmd-item__hint">#projects</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="experience timeline internships">
+                <button type="button" data-cmd="jump:#experience">
+                    <span class="cmd-item__left"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Jump to Experience</span>
+                    <span class="cmd-item__hint">#experience</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="education cs50 harvard funaab degree jump">
+                <button type="button" data-cmd="jump:#education">
+                    <span class="cmd-item__left"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Jump to Education</span>
+                    <span class="cmd-item__hint">#education</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="contact message form hire email jump">
+                <button type="button" data-cmd="jump:#contact">
+                    <span class="cmd-item__left"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Jump to Contact</span>
+                    <span class="cmd-item__hint">#contact</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="github source profile">
+                <button type="button" data-cmd="open:https://github.com/samayodelejamb-rgb">
+                    <span class="cmd-item__left"><i class="fa-brands fa-github" aria-hidden="true"></i> Open GitHub Profile</span>
+                    <span class="cmd-item__hint">External</span>
+                </button>
+            </li>
+        </ul>
+    </dialog>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <span id="toast-text">Copied to clipboard</span>
+    </div>
+
+    <script type="module" src="Javascript/script.js"></script>
+</body>
+</html>

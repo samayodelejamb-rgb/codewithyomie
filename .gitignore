@@ -1,0 +1,4 @@
+.vercel
+.env*
+Images/desktop.ini
+*.log
