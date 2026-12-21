@@ -2,7 +2,7 @@
 
 Personal portfolio, resume, and CV for **Samuel Ayodele** — 300-Level Computer Science student at FUNAAB, full-stack developer, and product builder.
 
-**Live Site:** https://codewithyomie.vercel.app
+**Live Site:** https://yomie.dev
 
 ## Highlights
 - **3D Interactive Hero:** Three.js WebGL faceted core, wireframe geodesic shell, orbital rings, and particle constellation with scroll & pointer parallax (plus CSS fallback).
