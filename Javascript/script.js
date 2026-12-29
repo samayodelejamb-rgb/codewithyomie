@@ -434,70 +434,13 @@ async function initHero3D() {
         camera.position.set(0, 0, 7.2);
 
         const group = new THREE.Group();
-        const positionGroupForViewport = () => {
-            group.position.set(0, 0, 0);
-            const s = window.innerWidth > 920 ? 1.05 : 1.0;
-            group.scale.set(s, s, s);
-        };
-        positionGroupForViewport();
         scene.add(group);
 
-        // Lighting
-        const ambient = new THREE.AmbientLight(0xffffff, 0.45);
-        scene.add(ambient);
-
-        const lightEmerald = new THREE.PointLight(0x34d399, 18, 20);
-        lightEmerald.position.set(3, 3, 4);
-        scene.add(lightEmerald);
-
-        const lightCyan = new THREE.PointLight(0x22d3ee, 14, 20);
-        lightCyan.position.set(-4, -2, 3);
-        scene.add(lightCyan);
-
-        // Inner faceted core
-        const coreGeo = new THREE.IcosahedronGeometry(1.18, 1);
-        const coreMat = new THREE.MeshStandardMaterial({
-            color: 0x0b221c,
-            emissive: 0x104d3a,
-            emissiveIntensity: 0.7,
-            roughness: 0.28,
-            metalness: 0.75,
-            flatShading: true,
-        });
-        const core = new THREE.Mesh(coreGeo, coreMat);
-        group.add(core);
-
-        // Outer wireframe geodesic shell
-        const shellGeo = new THREE.IcosahedronGeometry(1.58, 1);
-        const shellMat = new THREE.MeshBasicMaterial({
-            color: 0x34d399,
-            wireframe: true,
-            transparent: true,
-            opacity: 0.34,
-        });
-        const shell = new THREE.Mesh(shellGeo, shellMat);
-        group.add(shell);
-
-        // Orbital rings
-        const ring1 = new THREE.Mesh(
-            new THREE.TorusGeometry(2.15, 0.014, 16, 100),
-            new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.42 })
-        );
-        ring1.rotation.set(Math.PI / 3, Math.PI / 6, 0);
-        group.add(ring1);
-
-        const ring2 = new THREE.Mesh(
-            new THREE.TorusGeometry(2.55, 0.01, 16, 100),
-            new THREE.MeshBasicMaterial({ color: 0xa3e635, transparent: true, opacity: 0.25 })
-        );
-        ring2.rotation.set(-Math.PI / 4, -Math.PI / 5, 0);
-        group.add(ring2);
-
-        // Particle constellation
-        const particleCount = 160;
+        // Ambient emerald/cyan particle constellation (keeps portrait crisp & unobstructed)
+        const particleCount = 190;
         const positions = new Float32Array(particleCount * 3);
         for (let i = 0; i < particleCount; i++) {
-            const radius = 2.4 + Math.random() * 2.6;
+            const radius = 2.6 + Math.random() * 4.5;
             const theta = Math.random() * Math.PI * 2;
             const phi = Math.acos(2 * Math.random() - 1);
             positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
@@ -510,22 +453,34 @@ async function initHero3D() {
             color: 0x34d399,
             size: 0.045,
             transparent: true,
-            opacity: 0.72,
+            opacity: 0.52,
         });
         const particles = new THREE.Points(particlesGeo, particlesMat);
         group.add(particles);
 
-        // Pointer parallax
+        const accentGeo = new THREE.BufferGeometry();
+        const accentPos = new Float32Array(65 * 3);
+        for (let i = 0; i < 65; i++) {
+            accentPos[i * 3] = (Math.random() - 0.5) * 10;
+            accentPos[i * 3 + 1] = (Math.random() - 0.5) * 6;
+            accentPos[i * 3 + 2] = (Math.random() - 0.5) * 4;
+        }
+        accentGeo.setAttribute('position', new THREE.BufferAttribute(accentPos, 3));
+        const accentParticles = new THREE.Points(
+            accentGeo,
+            new THREE.PointsMaterial({ color: 0x22d3ee, size: 0.04, transparent: true, opacity: 0.4 })
+        );
+        group.add(accentParticles);
+
         let targetX = 0;
         let targetY = 0;
         if (isFinePointer && !prefersReducedMotion) {
             window.addEventListener('pointermove', (e) => {
-                targetX = (e.clientX / window.innerWidth - 0.5) * 0.65;
-                targetY = (e.clientY / window.innerHeight - 0.5) * 0.45;
+                targetX = (e.clientX / window.innerWidth - 0.5) * 0.45;
+                targetY = (e.clientY / window.innerHeight - 0.5) * 0.35;
             });
         }
 
-        // Resize handling
         window.addEventListener('resize', () => {
             const w = container.clientWidth;
             const h = container.clientHeight;
@@ -533,10 +488,8 @@ async function initHero3D() {
             camera.aspect = w / h;
             camera.updateProjectionMatrix();
             renderer.setSize(w, h);
-            positionGroupForViewport();
         });
 
-        // Pause loop when hero scrolls out of view
         let inView = true;
         if ('IntersectionObserver' in window) {
             const heroObs = new IntersectionObserver(
@@ -549,7 +502,6 @@ async function initHero3D() {
         }
 
         if (prefersReducedMotion) {
-            group.rotation.set(0.25, -0.4, 0);
             renderer.render(scene, camera);
             return;
         }
@@ -561,23 +513,17 @@ async function initHero3D() {
 
             const t = clock.getElapsedTime();
             const scrollFactor = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
-            core.rotation.y = t * 0.28 + scrollFactor * 1.4;
-            core.rotation.x = t * 0.14 + scrollFactor * 0.5;
-            shell.rotation.y = -t * 0.18 - scrollFactor * 0.9;
-            shell.rotation.z = t * 0.1;
-            ring1.rotation.z = t * 0.22 + scrollFactor * 0.6;
-            ring2.rotation.z = -t * 0.16;
-            particles.rotation.y = t * 0.06 + scrollFactor * 0.4;
-
-            group.position.z = -scrollFactor * 1.6;
-            group.rotation.y += (targetX - group.rotation.y) * 0.04;
-            group.rotation.x += (targetY - group.rotation.x) * 0.04;
+            particles.rotation.y = t * 0.04 + scrollFactor * 0.35;
+            accentParticles.rotation.y = -t * 0.025;
+            group.position.z = -scrollFactor * 1.2;
+            group.rotation.y += (targetX - group.rotation.y) * 0.035;
+            group.rotation.x += (targetY - group.rotation.x) * 0.035;
 
             renderer.render(scene, camera);
         }
         animate();
     } catch {
-        // Fallback CSS orb remains visible automatically when .has-webgl is absent
+        // Fallback hero vignette handles styling gracefully when WebGL is unavailable
     }
 }
 
@@ -1024,11 +970,38 @@ function initCommandPalette() {
     });
 }
 
+/* ---------- Editorial Experience Focus ---------- */
+function initExperienceFocus() {
+    const rows = Array.from(document.querySelectorAll('.exp-list .exp-row'));
+    if (!rows.length) return;
+
+    rows.forEach((row) => {
+        row.addEventListener('pointerenter', () => {
+            rows.forEach((r) => r.classList.remove('is-active'));
+            row.classList.add('is-active');
+        });
+    });
+
+    if (!('IntersectionObserver' in window)) return;
+    const obs = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                rows.forEach((r) => r.classList.remove('is-active'));
+                entry.target.classList.add('is-active');
+            });
+        },
+        { rootMargin: '-32% 0px -48% 0px', threshold: 0.01 }
+    );
+    rows.forEach((row) => obs.observe(row));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initCopyEmail();
     initPhotoDeck();
     initMockTabs();
     initProjectFilters();
+    initExperienceFocus();
     initCaseStudies();
     initCommandPalette();
 });
