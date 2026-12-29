@@ -567,16 +567,14 @@ ol {
 @media (prefers-reduced-motion: no-preference) {
   .js:not(.is-ready) .hero__title .line > span,
   .js:not(.is-ready) .hero [data-intro] {
-    opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(10px);
   }
 
   .js.is-ready .hero__title .line > span,
   .js.is-ready .hero [data-intro] {
-    opacity: 1;
     transform: translateY(0);
-    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-    transition-delay: calc(var(--d, 0) * 1ms);
+    transition: transform 0.45s var(--ease);
+    transition-delay: calc(var(--d, 0) * 0.45ms);
   }
 }
 
@@ -584,7 +582,7 @@ ol {
 .marquee-band {
   position: relative;
   z-index: 4;
-  margin-block: 0.25rem 1.5rem;
+  margin-block: 1.5rem 2rem;
   margin-inline: -4vw;
   padding-inline: 4vw;
   transform: rotate(-1.4deg);
