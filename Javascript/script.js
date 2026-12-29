@@ -191,10 +191,12 @@ function initExperienceFocus() {
     if (!rows.length) return;
 
     rows.forEach((row) => {
-        row.addEventListener('pointerenter', () => {
+        const activate = () => {
             rows.forEach((r) => r.classList.remove('is-active'));
             row.classList.add('is-active');
-        });
+        };
+        row.addEventListener('pointerenter', activate);
+        row.addEventListener('focusin', activate);
     });
 
     if (!('IntersectionObserver' in window)) return;
