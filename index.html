@@ -73,8 +73,8 @@
 
             <ul class="nav__links" id="nav-menu">
                 <li><a href="#home" class="is-active">Home</a></li>
-                <li><a href="#projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Work</a></li>
                 <li><a href="#skills">Stack</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#education">Education</a></li>
@@ -82,14 +82,12 @@
             </ul>
 
             <div class="nav__actions">
-                <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Open quick command palette">
+                <button type="button" class="nav-icon-btn" id="cmd-trigger" aria-label="Quick command palette (Ctrl+K)" title="Quick Jump (Ctrl+K)">
                     <i class="fa-solid fa-terminal" aria-hidden="true"></i>
-                    <span>Quick Jump</span>
-                    <kbd>Ctrl K</kbd>
                 </button>
-                <a href="Ayodele_Samuel_Software_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--ghost">
-                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
-                    <span>Resume</span>
+                <a href="Ayodele_Samuel_Software_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-link">
+                    <span>Résumé</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
                 <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
                     <span></span>
@@ -101,7 +99,7 @@
     </header>
 
     <main id="main">
-        <!-- Hero -->
+        <!-- Hero: Full-bleed monochrome editorial portrait + minimal lower-left typography -->
         <section id="home" class="hero hero--editorial">
             <div class="hero__media" aria-hidden="true">
                 <img
@@ -112,56 +110,23 @@
                     width="960"
                     height="1280"
                 >
-                <div class="hero__canvas" id="hero-canvas"></div>
             </div>
             <div class="hero__vignette" aria-hidden="true"></div>
 
             <div class="container hero__container">
                 <div class="hero__inner">
-                    <div class="status-pill" data-intro style="--d: 40">
-                        <span class="pulse" aria-hidden="true"></span>
-                        <span>Open to <b>SWE &amp; Full-Stack Internships</b></span>
-                    </div>
-
                     <h1 class="hero__title">
-                        <span class="line"><span style="--d: 120">Samuel</span></span>
-                        <span class="line"><span class="gradient-text" style="--d: 220">Ayodele</span></span>
+                        <span class="line"><span style="--d: 60">Samuel</span></span>
+                        <span class="line"><span class="gradient-text" style="--d: 140">Ayodele.</span></span>
                     </h1>
 
-                    <div class="hero__role" data-intro style="--d: 320">
-                        <span class="prompt" aria-hidden="true">&gt;_</span>
-                        <span class="typed" id="typed-role" aria-live="polite">Full-Stack Software Developer</span>
-                        <span class="caret" aria-hidden="true"></span>
-                    </div>
-
-                    <p class="hero__text" data-intro style="--d: 400">
-                        300-Level Computer Science student at <strong>FUNAAB</strong> building <a href="#projects" class="hero__inline-link">full-stack web platforms</a>,
-                        Paystack-powered <a href="#projects" class="hero__inline-link">campus logistics</a>, and 3D interfaces—from <strong>Explore FUNAAB</strong> to <strong>BikeBlitz</strong>.
+                    <p class="hero__text" data-intro style="--d: 210">
+                        Software developer and 300-level CS student at <a href="#about" class="hero__inline-link">FUNAAB</a> building
+                        <a href="#projects" class="hero__inline-link">Explore FUNAAB</a>, <a href="#projects" class="hero__inline-link">BikeBlitz</a>,
+                        and clean full-stack systems across Next.js, Django, Drizzle &amp; Postgres.
                     </p>
-
-                    <div class="hero__ctas" data-intro style="--d: 480">
-                        <a href="#projects" class="btn btn--primary">
-                            <span>Explore Work</span>
-                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </a>
-                        <a href="Ayodele_Samuel_Software_Developer_Resume.pdf" download class="btn btn--ghost">
-                            <i class="fa-solid fa-download" aria-hidden="true"></i>
-                            <span>Download Resume</span>
-                        </a>
-                    </div>
-
-                    <div class="hero__meta" data-intro style="--d: 560">
-                        <span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> B.Sc. CS (300L) · FUNAAB</span>
-                        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Abeokuta, Nigeria</span>
-                        <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Next.js · Django · Drizzle · Postgres</span>
-                    </div>
                 </div>
             </div>
-
-            <a href="#projects" class="scroll-cue" aria-label="Scroll to Selected Work section">
-                <span>Scroll</span>
-                <span class="scroll-cue__line" aria-hidden="true"></span>
-            </a>
         </section>
 
         <!-- Angled Editorial Tech Marquee -->
@@ -198,23 +163,136 @@
             </div>
         </div>
 
-        <!-- Projects & Flagship Work -->
+        <!-- Experience: Editorial Two-Column Focus List -->
+        <section id="experience">
+            <div class="container">
+                <div class="folder-head" data-reveal>
+                    <div class="folder-head__bar">
+                        <h2 class="folder-head__tab">
+                            <span class="folder-head__num">01</span>
+                            <span>Experience</span>
+                        </h2>
+                        <a href="Ayodele_Samuel_Software_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="folder-head__link">Full Resume PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                <div class="exp-list">
+                    <article class="exp-row is-active" data-reveal>
+                        <div class="exp-row__left">
+                            <h3 class="exp-row__brand">BikeBlitz<span class="exp-row__dot">.</span></h3>
+                        </div>
+                        <div class="exp-row__right">
+                            <div class="exp-row__meta">
+                                <p class="exp-row__role">Founder &amp; Full-Stack Developer</p>
+                                <span class="exp-row__date">Dec 2026 – Present</span>
+                            </div>
+                            <p>Engineered a campus delivery, vendor storefront, and errand dispatch platform serving FUNAAB &amp; UNILORIN with Paystack payments, double-entry ledger splits, and dual-PIN handoffs.</p>
+                            <div class="exp-row__foot">
+                                <span class="exp-row__stack">Next.js 16.5 · TypeScript · Drizzle ORM · Paystack</span>
+                                <a href="https://bikeblitzapp.vercel.app" target="_blank" rel="noopener noreferrer" class="job__org">
+                                    bikeblitzapp.vercel.app <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="exp-row" data-reveal>
+                        <div class="exp-row__left">
+                            <h3 class="exp-row__brand">Explore FUNAAB<span class="exp-row__dot">.</span></h3>
+                        </div>
+                        <div class="exp-row__right">
+                            <div class="exp-row__meta">
+                                <p class="exp-row__role">Founder &amp; Full-Stack Developer</p>
+                                <span class="exp-row__date">2026 – Present</span>
+                            </div>
+                            <p>Architected and deployed a split-tier Next.js 16 + Django 5 DRF platform with EdDSA JWT authentication across 37 Postgres tables, presigned S3 media storage, and an AI Campus Assistant.</p>
+                            <div class="exp-row__foot">
+                                <span class="exp-row__stack">Next.js 16 · Django / DRF · Neon Postgres · S3</span>
+                                <a href="https://explorefunaab.vercel.app" target="_blank" rel="noopener noreferrer" class="job__org">
+                                    explorefunaab.vercel.app <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="exp-row" data-reveal>
+                        <div class="exp-row__left">
+                            <h3 class="exp-row__brand">FANDAHOM<span class="exp-row__dot">.</span></h3>
+                        </div>
+                        <div class="exp-row__right">
+                            <div class="exp-row__meta">
+                                <p class="exp-row__role">Frontend Developer &amp; Lead</p>
+                                <span class="exp-row__date">2026 – Present</span>
+                            </div>
+                            <p>Led frontend architecture and responsive UI implementation for a real estate discovery and listing platform with interactive filtering and client-side workflows.</p>
+                            <div class="exp-row__foot">
+                                <span class="exp-row__stack">HTML5 · CSS3 · JavaScript · Git &amp; GitHub</span>
+                                <a href="https://fandahom.com/" target="_blank" rel="noopener noreferrer" class="job__org">
+                                    fandahom.com <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="exp-row" data-reveal>
+                        <div class="exp-row__left">
+                            <h3 class="exp-row__brand">SignalLoop<span class="exp-row__dot">.</span></h3>
+                        </div>
+                        <div class="exp-row__right">
+                            <div class="exp-row__meta">
+                                <p class="exp-row__role">Frontend Developer · Team Byteforce</p>
+                                <span class="exp-row__date">2026</span>
+                            </div>
+                            <p>Built the zero-dependency HTML, CSS, and JavaScript frontend for campus facility issue reporting and admin triage, integrating photo uploads and JWT auth with a Flask + Postgres API.</p>
+                            <div class="exp-row__foot">
+                                <span class="exp-row__stack">HTML5 · Vanilla JS · Flask API · JWT</span>
+                                <a href="https://github.com/samayodelejamb-rgb/signalloop" target="_blank" rel="noopener noreferrer" class="job__org">
+                                    GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="exp-row" data-reveal>
+                        <div class="exp-row__left">
+                            <h3 class="exp-row__brand">Codveda &amp; Oasis<span class="exp-row__dot">.</span></h3>
+                        </div>
+                        <div class="exp-row__right">
+                            <div class="exp-row__meta">
+                                <p class="exp-row__role">Frontend Developer Intern</p>
+                                <span class="exp-row__date">2026</span>
+                            </div>
+                            <p>Completed consecutive frontend internships delivering responsive grid layouts, DOM interactions, and Git-backed components.</p>
+                        </div>
+                    </article>
+
+                    <article class="exp-row" data-reveal>
+                        <div class="exp-row__left">
+                            <h3 class="exp-row__brand">FUNAAB CS Dept<span class="exp-row__dot">.</span></h3>
+                        </div>
+                        <div class="exp-row__right">
+                            <div class="exp-row__meta">
+                                <p class="exp-row__role">Departmental Welfare Director</p>
+                                <span class="exp-row__date">2025 – 2026</span>
+                            </div>
+                            <p>Represented student welfare interests and coordinated undergraduate support initiatives alongside faculty leadership.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Work: Compact, Clean 2-Up Flagship Showcase + Other Creations -->
         <section id="projects">
             <div class="container">
                 <div class="folder-head" data-reveal>
                     <div class="folder-head__bar">
-                        <div class="folder-head__tab">
-                            <span class="folder-head__num">01</span>
+                        <h2 class="folder-head__tab">
+                            <span class="folder-head__num">02</span>
                             <span>Selected Work</span>
-                        </div>
-                        <a href="#experience" class="folder-head__link">Experience <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                        </h2>
+                        <a href="https://github.com/samayodelejamb-rgb" target="_blank" rel="noopener noreferrer" class="folder-head__link">GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                     </div>
-                    <h2 class="section-title">
-                        Products built <span class="muted">from zero to deployed.</span>
-                    </h2>
-                    <p class="section-lead">
-                        Production platforms engineered for university communities, campus logistics &amp; payments, real estate discovery, and 3D product showcases.
-                    </p>
                 </div>
 
                 <!-- Interactive Filter Bar -->
@@ -237,257 +315,90 @@
                     </button>
                 </div>
 
-                <!-- Flagship Project 01: Explore FUNAAB -->
-                <article class="feature spot project-item" data-category="fullstack campus" style="view-transition-name: proj-explore" data-reveal="scale">
-                    <div class="feature__visual">
-                        <div class="feature__float feature__float--1">
-                            <b>Next.js 16</b> · Django 5 DRF
-                        </div>
-                        <div class="feature__float feature__float--2">
-                            <b>37 Tables</b> · EdDSA JWKS
-                        </div>
-
-                        <div class="mock">
-                            <div class="mock__bar">
-                                <i></i><i></i><i></i>
-                                <div class="mock__url">explorefunaab.vercel.app</div>
-                                <div class="mock__tabs" role="tablist" aria-label="Explore FUNAAB architecture views">
-                                    <button type="button" class="mock__tab" role="tab" id="tab-overview" aria-selected="true" tabindex="0">Overview</button>
-                                    <button type="button" class="mock__tab" role="tab" id="tab-auth" aria-selected="false" tabindex="-1">Auth &amp; DB</button>
-                                    <button type="button" class="mock__tab" role="tab" id="tab-storage" aria-selected="false" tabindex="-1">S3 &amp; AI</button>
-                                </div>
+                <div class="selected-grid">
+                    <!-- 01 Explore FUNAAB (Clean Minimal Blueprint Stage) -->
+                    <article class="work-piece project-item" data-category="fullstack campus" style="view-transition-name: proj-explore" data-reveal>
+                        <div class="work-piece__frame work-blueprint" aria-hidden="true">
+                            <div class="work-blueprint__grid"></div>
+                            <div class="work-blueprint__roads">
+                                <span class="road road--a"></span>
+                                <span class="road road--b"></span>
+                                <span class="pin pin--1"></span>
+                                <span class="pin pin--2"></span>
+                                <span class="pin pin--3"></span>
                             </div>
-
-                            <div class="mock__panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
-                                <div class="mock__body">
-                                    <div class="mock__hero">
-                                        <div>
-                                            <b>Explore FUNAAB</b>
-                                            <span>Campus Guide · Academics · Market · AI</span>
-                                        </div>
-                                        <div class="mock__search">
-                                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                                            <span>Search campus...</span>
-                                        </div>
-                                    </div>
-                                    <div class="mock__map" aria-hidden="true">
-                                        <div class="mock__road mock__road--1"></div>
-                                        <div class="mock__road mock__road--2"></div>
-                                        <div class="mock__road mock__road--3"></div>
-                                        <div class="mock__pin" style="top: 30%; left: 32%;"></div>
-                                        <div class="mock__pin mock__pin--2" style="top: 56%; left: 62%;"></div>
-                                        <div class="mock__pin mock__pin--3" style="top: 24%; left: 72%;"></div>
-                                    </div>
-                                    <div class="mock__list">
-                                        <div class="mock__item">
-                                            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-                                            <div><b>Course Materials</b><small>Presigned S3 PDFs</small></div>
-                                        </div>
-                                        <div class="mock__item">
-                                            <i class="fa-solid fa-store" aria-hidden="true"></i>
-                                            <div><b>Campus Market</b><small>Verified Student Vendors</small></div>
-                                        </div>
-                                        <div class="mock__item">
-                                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                                            <div><b>AI Assistant</b><small>Vercel AI SDK + Zod</small></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="mock__panel" role="tabpanel" aria-labelledby="tab-auth" hidden>
-                                <div class="arch-panel">
-                                    <div class="arch-flow">
-                                        <div class="arch-node">
-                                            <div><strong>1. Next.js 16 + Neon Auth</strong><span>Email/Password + 6-digit Email OTP</span></div>
-                                            <span class="arch-badge">15m EdDSA JWT</span>
-                                        </div>
-                                        <div class="arch-node">
-                                            <div><strong>2. Django 5 + DRF API</strong><span>Verifies Bearer JWT via public JWKS</span></div>
-                                            <span class="arch-badge">PyJWT / Crypto</span>
-                                        </div>
-                                        <div class="arch-node">
-                                            <div><strong>3. Neon Postgres (37 Tables)</strong><span>neon_auth + public RBAC schemas</span></div>
-                                            <span class="arch-badge">4 User Roles</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="mock__panel" role="tabpanel" aria-labelledby="tab-storage" hidden>
-                                <div class="arch-panel">
-                                    <div class="arch-flow">
-                                        <div class="arch-node">
-                                            <div><strong>Public Media Bucket (funaab-public)</strong><span>Direct client upload via 120s presigned POST</span></div>
-                                            <span class="arch-badge">boto3 S3</span>
-                                        </div>
-                                        <div class="arch-node">
-                                            <div><strong>Private Course Vault (explorefunaab)</strong><span>PDF/PPTX/DOCX via 5-min presigned GET URLs</span></div>
-                                            <span class="arch-badge">Signed Access</span>
-                                        </div>
-                                        <div class="arch-node">
-                                            <div><strong>AI Campus Assistant</strong><span>Streaming chat via Vercel AI SDK + Google/Groq</span></div>
-                                            <span class="arch-badge">Zod Validated</span>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="work-blueprint__meta">
+                                <span>EXPLORE FUNAAB</span>
+                                <span>37 Postgres Tables · EdDSA JWKS · S3 · AI SDK</span>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="feature__body">
-                        <span class="feature__tag"><i class="fa-solid fa-star" aria-hidden="true"></i> Flagship Project</span>
-                        <h3>Explore FUNAAB</h3>
-                        <div class="feature__role">Founder &amp; Full-Stack Developer · 2026 – Present</div>
-                        <p>
-                            A split-tier campus super-app uniting academics, campus navigation, student marketplace, events, and AI assistance for FUNAAB students, vendors, college presidents, and admins.
-                        </p>
-                        <ul class="feature__points">
-                            <li>Next.js 16 + React 19 frontend on Vercel paired with a modular Django 5 + DRF API on Render.</li>
-                            <li>Stateless Neon Auth (Email OTP + 15m EdDSA JWTs verified via JWKS) across 37 Postgres tables.</li>
-                            <li>S3-compatible object storage with 120s presigned POST uploads and 5m presigned GET downloads.</li>
-                            <li>AI Campus Assistant built with Vercel AI SDK, Google/Groq providers, and Zod validation.</li>
-                        </ul>
-                        <div class="tags">
-                            <span>Next.js 16</span>
-                            <span>React 19</span>
-                            <span>Tailwind CSS 4</span>
-                            <span>Django 5 / DRF</span>
-                            <span>Neon Postgres</span>
-                            <span>EdDSA JWT</span>
-                            <span>S3 Storage</span>
-                            <span>Vercel AI SDK</span>
-                        </div>
-                        <div class="feature__links">
-                            <a href="https://explorefunaab.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--primary">
-                                <span>Live App</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            </a>
-                            <button type="button" class="link-arrow" data-case="explorefunaab">
-                                <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
-                                <span>Case Study</span>
-                            </button>
-                            <a href="https://github.com/samayodelejamb-rgb/Explorefunaab" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                                <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                <span>Source</span>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Flagship Project 02: BikeBlitz -->
-                <article class="feature feature--reverse spot project-item" data-category="fullstack campus" style="view-transition-name: proj-bikeblitz" data-reveal="scale">
-                    <div class="feature__body">
-                        <span class="feature__tag feature--alt-tag"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Flagship 02 · Live Logistics</span>
-                        <h3>BikeBlitz</h3>
-                        <div class="feature__role">Founder &amp; Full-Stack Developer · Dec 2026 – Present</div>
-                        <p>
-                            Campus delivery, vendor marketplace, and errand dispatch platform serving FUNAAB &amp; UNILORIN with Paystack payments, instant rider/vendor cashouts, and dual-PIN verified handoffs.
-                        </p>
-                        <ul class="feature__points">
-                            <li>Next.js 16.5 + React 19 + TypeScript full-stack app backed by Drizzle ORM &amp; Neon Postgres.</li>
-                            <li>Double-entry wallet ledger tracking vendor (80%) &amp; rider (70%) splits with Paystack payouts.</li>
-                            <li>Multi-role portals (Student, Vendor, Rider, Admin) powered by Neon Auth, Jose JWTs, and Zod.</li>
-                            <li>Zone-aware dispatch engine, dual-PIN delivery verification, and Vercel custom metrics.</li>
-                        </ul>
-                        <div class="tags">
-                            <span>Next.js 16.5</span>
-                            <span>TypeScript</span>
-                            <span>Drizzle ORM</span>
-                            <span>Neon Postgres</span>
-                            <span>Paystack</span>
-                            <span>Neon Auth</span>
-                            <span>Tailwind CSS 4</span>
-                        </div>
-                        <div class="feature__links">
-                            <a href="https://bikeblitzapp.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--primary">
-                                <span>Live App</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            </a>
-                            <button type="button" class="link-arrow" data-case="bikeblitz">
-                                <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
-                                <span>Case Study</span>
-                            </button>
-                            <a href="https://github.com/samayodelejamb-rgb/bikeblitz" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                                <i class="fa-brands fa-github" aria-hidden="true"></i>
-                                <span>Source</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="feature__visual">
-                        <div class="feature__float feature__float--1">
-                            <b>Next.js 16.5</b> · Drizzle ORM
-                        </div>
-                        <div class="feature__float feature__float--2">
-                            <b>Paystack</b> · Dual-PIN Dispatch
-                        </div>
-
-                        <div class="mock">
-                            <div class="mock__bar">
-                                <i></i><i></i><i></i>
-                                <div class="mock__url">bikeblitzapp.vercel.app</div>
-                                <div class="mock__tabs" role="tablist" aria-label="BikeBlitz architecture views">
-                                    <button type="button" class="mock__tab" role="tab" id="bb-tab-preview" aria-selected="true" tabindex="0">Live Preview</button>
-                                    <button type="button" class="mock__tab" role="tab" id="bb-tab-ledger" aria-selected="false" tabindex="-1">Ledger &amp; Pay</button>
-                                    <button type="button" class="mock__tab" role="tab" id="bb-tab-dispatch" aria-selected="false" tabindex="-1">Dispatch</button>
-                                </div>
+                        <div class="work-piece__body">
+                            <div class="work-piece__top">
+                                <span class="work-piece__cat">01 · Campus Super-App</span>
+                                <span class="work-piece__year">2026 – Present</span>
                             </div>
-
-                            <div class="mock__panel" role="tabpanel" aria-labelledby="bb-tab-preview" tabindex="0">
-                                <div class="mock__img">
-                                    <img src="Images/bikeblitz.png" alt="BikeBlitz campus delivery and logistics web application">
-                                </div>
-                            </div>
-
-                            <div class="mock__panel" role="tabpanel" aria-labelledby="bb-tab-ledger" hidden>
-                                <div class="arch-panel">
-                                    <div class="arch-flow">
-                                        <div class="arch-node">
-                                            <div><strong>1. Paystack Checkout &amp; Wallet</strong><span>Student orders via Paystack or in-app wallet</span></div>
-                                            <span class="arch-badge">₦0 Student Fee</span>
-                                        </div>
-                                        <div class="arch-node">
-                                            <div><strong>2. Double-Entry Ledger</strong><span>Credits 80% Vendor + 70% Rider delivery share</span></div>
-                                            <span class="arch-badge">Drizzle + SQL</span>
-                                        </div>
-                                        <div class="arch-node">
-                                            <div><strong>3. Instant Bank Cashout</strong><span>Paystack transfer recipients &amp; payout tracking</span></div>
-                                            <span class="arch-badge">/api/payouts</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="mock__panel" role="tabpanel" aria-labelledby="bb-tab-dispatch" hidden>
-                                <div class="arch-panel">
-                                    <div class="arch-flow">
-                                        <div class="arch-node">
-                                            <div><strong>Zone-Aware Rider Matching</strong><span>Campus-zone dispatch for FUNAAB &amp; UNILORIN</span></div>
-                                            <span class="arch-badge">dispatch.ts</span>
-                                        </div>
-                                        <div class="arch-node">
-                                            <div><strong>Dual-PIN Verified Handoff</strong><span>Order security codes confirm pickup &amp; drop</span></div>
-                                            <span class="arch-badge">order-security</span>
-                                        </div>
-                                        <div class="arch-node">
-                                            <div><strong>4 Role Portals + Telemetry</strong><span>Student, Vendor, Rider, Admin + @vercel/functions</span></div>
-                                            <span class="arch-badge">Neon Auth</span>
-                                        </div>
-                                    </div>
-                                </div>
+                            <h3>Explore FUNAAB</h3>
+                            <p>
+                                Split-tier campus platform built with Next.js 16 and Django 5 DRF uniting academics, student marketplace, campus navigation, S3 course vaults, and an AI Assistant across four role portals.
+                            </p>
+                            <div class="work-piece__stack">Next.js 16 · React 19 · Django DRF · Neon Postgres · boto3 S3 · Vercel AI SDK</div>
+                            <div class="work-piece__links">
+                                <a href="https://explorefunaab.vercel.app" target="_blank" rel="noopener noreferrer" class="work-link work-link--primary">
+                                    <span>Live App</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                                <button type="button" class="work-link" data-case="explorefunaab">
+                                    <span>Case Study</span>
+                                </button>
+                                <a href="https://github.com/samayodelejamb-rgb/Explorefunaab" target="_blank" rel="noopener noreferrer" class="work-link">
+                                    <span>GitHub</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
                             </div>
                         </div>
-                    </div>
-                </article>
+                    </article>
+
+                    <!-- 02 BikeBlitz (Clean Minimal Real-Screenshot Stage) -->
+                    <article class="work-piece project-item" data-category="fullstack campus" style="view-transition-name: proj-bikeblitz; --d: 90;" data-reveal>
+                        <div class="work-piece__frame">
+                            <img src="Images/bikeblitz.png" alt="BikeBlitz campus delivery and logistics web application" width="1280" height="760" loading="lazy">
+                        </div>
+
+                        <div class="work-piece__body">
+                            <div class="work-piece__top">
+                                <span class="work-piece__cat">02 · Campus Logistics &amp; Fintech</span>
+                                <span class="work-piece__year">Dec 2026 – Present</span>
+                            </div>
+                            <h3>BikeBlitz</h3>
+                            <p>
+                                Multi-role delivery, vendor storefront, and errand dispatch app serving FUNAAB &amp; UNILORIN with Paystack payments, double-entry ledger accounting, and dual-PIN delivery verification.
+                            </p>
+                            <div class="work-piece__stack">Next.js 16.5 · TypeScript · Drizzle ORM · Neon Postgres · Paystack · Neon Auth</div>
+                            <div class="work-piece__links">
+                                <a href="https://bikeblitzapp.vercel.app" target="_blank" rel="noopener noreferrer" class="work-link work-link--primary">
+                                    <span>Live App</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                                <button type="button" class="work-link" data-case="bikeblitz">
+                                    <span>Case Study</span>
+                                </button>
+                                <a href="https://github.com/samayodelejamb-rgb/bikeblitz" target="_blank" rel="noopener noreferrer" class="work-link">
+                                    <span>GitHub</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
 
                 <!-- Other Creations: Editorial Hairline Grid -->
                 <div class="folder-head folder-head--sub" id="creations" data-reveal>
                     <div class="folder-head__bar">
-                        <div class="folder-head__tab">
-                            <span class="folder-head__num">02</span>
+                        <h2 class="folder-head__tab">
+                            <span class="folder-head__num">03</span>
                             <span>Other Creations</span>
-                        </div>
+                        </h2>
                         <a href="https://github.com/samayodelejamb-rgb" target="_blank" rel="noopener noreferrer" class="folder-head__link">All Repositories <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                     </div>
                 </div>
@@ -496,7 +407,7 @@
                     <article class="creation-col spot project-item" data-category="frontend" style="view-transition-name: proj-fandahom" data-reveal>
                         <div class="creation-col__media">
                             <span class="card__index">03</span>
-                            <img src="Images/fandahom.jpg" alt="FANDAHOM real estate web platform preview" loading="lazy">
+                            <img src="Images/fandahom.jpg" alt="FANDAHOM real estate web platform preview" width="1014" height="469" loading="lazy">
                         </div>
                         <div class="creation-col__eyebrow">Frontend Lead · Real Estate</div>
                         <h3>FANDAHOM</h3>
@@ -557,7 +468,7 @@
                     <article class="creation-col spot project-item" data-category="frontend" style="view-transition-name: proj-coupled; --d: 140;" data-reveal>
                         <div class="creation-col__media">
                             <span class="card__index">05</span>
-                            <img src="Images/coupled.png" alt="Coupled AI-assisted PCB design web platform preview" loading="lazy">
+                            <img src="Images/coupled.png" alt="Coupled AI-assisted PCB design web platform preview" width="735" height="588" loading="lazy">
                         </div>
                         <div class="creation-col__eyebrow">Frontend &amp; 3D Web · Hardware AI</div>
                         <h3>Coupled</h3>
@@ -583,7 +494,7 @@
                     <article class="creation-col spot project-item" data-category="frontend" style="view-transition-name: proj-devconnect; --d: 200;" data-reveal>
                         <div class="creation-col__media">
                             <span class="card__index">06</span>
-                            <img src="Images/Codved simple static website - Google Chrome 8_29_2026 12_02_15 PM.png" alt="DevConnect developer collaboration website preview" loading="lazy">
+                            <img src="Images/Codved simple static website - Google Chrome 8_29_2026 12_02_15 PM.png" alt="DevConnect developer collaboration website preview" width="1366" height="706" loading="lazy">
                         </div>
                         <div class="creation-col__eyebrow">Frontend Dev · Community</div>
                         <h3>DevConnect</h3>
@@ -603,163 +514,6 @@
                                 <i class="fa-brands fa-github" aria-hidden="true"></i>
                                 <span>GitHub</span>
                             </a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience: Two-Column Editorial Focus List -->
-        <section id="experience">
-            <div class="container">
-                <div class="folder-head" data-reveal>
-                    <div class="folder-head__bar">
-                        <div class="folder-head__tab">
-                            <span class="folder-head__num">03</span>
-                            <span>Experience</span>
-                        </div>
-                        <a href="Ayodele_Samuel_Software_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="folder-head__link">Full Resume PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                    <h2 class="section-title">
-                        Where I've built <span class="muted">&amp; led.</span>
-                    </h2>
-                </div>
-
-                <div class="exp-list">
-                    <article class="exp-row is-active" data-reveal>
-                        <div class="exp-row__left">
-                            <h3 class="exp-row__brand">BikeBlitz<span class="exp-row__dot">.</span></h3>
-                        </div>
-                        <div class="exp-row__right">
-                            <div class="exp-row__meta">
-                                <h4>Founder &amp; Full-Stack Developer</h4>
-                                <span class="exp-row__date">Dec 2026 – Present · Remote / Campus</span>
-                            </div>
-                            <p>Engineered a campus delivery, vendor storefront, and errand dispatch platform serving FUNAAB &amp; UNILORIN with Paystack payments, double-entry ledger splits (80% vendor / 70% rider), and dual-PIN handoff verification across 4 role portals.</p>
-                            <div class="exp-row__foot">
-                                <div class="tags">
-                                    <span>Next.js 16.5</span>
-                                    <span>TypeScript</span>
-                                    <span>Drizzle ORM</span>
-                                    <span>Paystack</span>
-                                </div>
-                                <a href="https://bikeblitzapp.vercel.app" target="_blank" rel="noopener noreferrer" class="job__org">
-                                    bikeblitzapp.vercel.app <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="exp-row" data-reveal>
-                        <div class="exp-row__left">
-                            <h3 class="exp-row__brand">Explore FUNAAB<span class="exp-row__dot">.</span></h3>
-                        </div>
-                        <div class="exp-row__right">
-                            <div class="exp-row__meta">
-                                <h4>Founder &amp; Full-Stack Developer</h4>
-                                <span class="exp-row__date">2026 – Present · FUNAAB</span>
-                            </div>
-                            <p>Architected and deployed a split-tier Next.js 16 + Django 5 DRF super-app with EdDSA JWT / JWKS authentication across 37 Postgres tables, boto3 presigned S3 media storage, and an AI Campus Assistant.</p>
-                            <div class="exp-row__foot">
-                                <div class="tags">
-                                    <span>Next.js 16</span>
-                                    <span>Django / DRF</span>
-                                    <span>Neon Postgres</span>
-                                    <span>S3 Storage</span>
-                                </div>
-                                <a href="https://explorefunaab.vercel.app" target="_blank" rel="noopener noreferrer" class="job__org">
-                                    explorefunaab.vercel.app <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="exp-row" data-reveal>
-                        <div class="exp-row__left">
-                            <h3 class="exp-row__brand">FANDAHOM<span class="exp-row__dot">.</span></h3>
-                        </div>
-                        <div class="exp-row__right">
-                            <div class="exp-row__meta">
-                                <h4>Frontend Developer &amp; Lead</h4>
-                                <span class="exp-row__date">2026 – Present · Web Platform</span>
-                            </div>
-                            <p>Led frontend architecture and responsive UI implementation for a Nigerian real estate property discovery and listing platform with interactive filtering and client-side workflows.</p>
-                            <div class="exp-row__foot">
-                                <div class="tags">
-                                    <span>HTML5</span>
-                                    <span>CSS3</span>
-                                    <span>JavaScript</span>
-                                    <span>Git &amp; GitHub</span>
-                                </div>
-                                <a href="https://fandahom.com/" target="_blank" rel="noopener noreferrer" class="job__org">
-                                    fandahom.com <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="exp-row" data-reveal>
-                        <div class="exp-row__left">
-                            <h3 class="exp-row__brand">SignalLoop<span class="exp-row__dot">.</span></h3>
-                        </div>
-                        <div class="exp-row__right">
-                            <div class="exp-row__meta">
-                                <h4>Frontend Developer (Team Byteforce)</h4>
-                                <span class="exp-row__date">2026 · Team Project</span>
-                            </div>
-                            <p>Built the zero-dependency HTML, CSS, and JavaScript frontend for campus facility reporting and admin triage, integrating photo uploads and session-managed JWT auth with the Flask + Postgres backend.</p>
-                            <div class="exp-row__foot">
-                                <div class="tags">
-                                    <span>HTML5</span>
-                                    <span>Vanilla JS</span>
-                                    <span>Flask API</span>
-                                    <span>JWT</span>
-                                </div>
-                                <a href="https://github.com/samayodelejamb-rgb/signalloop" target="_blank" rel="noopener noreferrer" class="job__org">
-                                    github.com/samayodelejamb-rgb/signalloop <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="exp-row" data-reveal>
-                        <div class="exp-row__left">
-                            <h3 class="exp-row__brand">Codveda &amp; Oasis<span class="exp-row__dot">.</span></h3>
-                        </div>
-                        <div class="exp-row__right">
-                            <div class="exp-row__meta">
-                                <h4>Frontend Developer Intern</h4>
-                                <span class="exp-row__date">2026 · Internships</span>
-                            </div>
-                            <p>Completed consecutive frontend engineering internships at Codveda Technologies and Oasis Infobyte, delivering responsive layouts, CSS grids, DOM interactions, and Git-backed components.</p>
-                            <div class="exp-row__foot">
-                                <div class="tags">
-                                    <span>HTML5</span>
-                                    <span>CSS3</span>
-                                    <span>JavaScript</span>
-                                    <span>Git</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="exp-row" data-reveal>
-                        <div class="exp-row__left">
-                            <h3 class="exp-row__brand">FUNAAB CS Dept<span class="exp-row__dot">.</span></h3>
-                        </div>
-                        <div class="exp-row__right">
-                            <div class="exp-row__meta">
-                                <h4>Departmental Welfare Director</h4>
-                                <span class="exp-row__date">2025 – 2026 · Leadership</span>
-                            </div>
-                            <p>Represented student welfare interests and coordinated student support initiatives alongside Computer Science departmental faculty and student leadership.</p>
-                            <div class="exp-row__foot">
-                                <div class="tags">
-                                    <span>Leadership</span>
-                                    <span>Coordination</span>
-                                    <span>Communication</span>
-                                </div>
-                            </div>
                         </div>
                     </article>
                 </div>

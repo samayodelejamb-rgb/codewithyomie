@@ -415,118 +415,6 @@ function initContactForm() {
     });
 }
 
-/* ---------- 3D Hero Scene (Three.js) ---------- */
-async function initHero3D() {
-    const container = document.getElementById('hero-canvas');
-    if (!container) return;
-
-    try {
-        const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-
-        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(container.clientWidth, container.clientHeight);
-        container.appendChild(renderer.domElement);
-        container.classList.add('has-webgl');
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
-        camera.position.set(0, 0, 7.2);
-
-        const group = new THREE.Group();
-        scene.add(group);
-
-        // Ambient emerald/cyan particle constellation (keeps portrait crisp & unobstructed)
-        const particleCount = 190;
-        const positions = new Float32Array(particleCount * 3);
-        for (let i = 0; i < particleCount; i++) {
-            const radius = 2.6 + Math.random() * 4.5;
-            const theta = Math.random() * Math.PI * 2;
-            const phi = Math.acos(2 * Math.random() - 1);
-            positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-            positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-            positions[i * 3 + 2] = radius * Math.cos(phi);
-        }
-        const particlesGeo = new THREE.BufferGeometry();
-        particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        const particlesMat = new THREE.PointsMaterial({
-            color: 0x34d399,
-            size: 0.045,
-            transparent: true,
-            opacity: 0.52,
-        });
-        const particles = new THREE.Points(particlesGeo, particlesMat);
-        group.add(particles);
-
-        const accentGeo = new THREE.BufferGeometry();
-        const accentPos = new Float32Array(65 * 3);
-        for (let i = 0; i < 65; i++) {
-            accentPos[i * 3] = (Math.random() - 0.5) * 10;
-            accentPos[i * 3 + 1] = (Math.random() - 0.5) * 6;
-            accentPos[i * 3 + 2] = (Math.random() - 0.5) * 4;
-        }
-        accentGeo.setAttribute('position', new THREE.BufferAttribute(accentPos, 3));
-        const accentParticles = new THREE.Points(
-            accentGeo,
-            new THREE.PointsMaterial({ color: 0x22d3ee, size: 0.04, transparent: true, opacity: 0.4 })
-        );
-        group.add(accentParticles);
-
-        let targetX = 0;
-        let targetY = 0;
-        if (isFinePointer && !prefersReducedMotion) {
-            window.addEventListener('pointermove', (e) => {
-                targetX = (e.clientX / window.innerWidth - 0.5) * 0.45;
-                targetY = (e.clientY / window.innerHeight - 0.5) * 0.35;
-            });
-        }
-
-        window.addEventListener('resize', () => {
-            const w = container.clientWidth;
-            const h = container.clientHeight;
-            if (!w || !h) return;
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-            renderer.setSize(w, h);
-        });
-
-        let inView = true;
-        if ('IntersectionObserver' in window) {
-            const heroObs = new IntersectionObserver(
-                (entries) => {
-                    inView = entries[0].isIntersecting;
-                },
-                { threshold: 0.05 }
-            );
-            heroObs.observe(container);
-        }
-
-        if (prefersReducedMotion) {
-            renderer.render(scene, camera);
-            return;
-        }
-
-        const clock = new THREE.Clock();
-        function animate() {
-            requestAnimationFrame(animate);
-            if (!inView || window.innerWidth <= 920) return;
-
-            const t = clock.getElapsedTime();
-            const scrollFactor = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
-            particles.rotation.y = t * 0.04 + scrollFactor * 0.35;
-            accentParticles.rotation.y = -t * 0.025;
-            group.position.z = -scrollFactor * 1.2;
-            group.rotation.y += (targetX - group.rotation.y) * 0.035;
-            group.rotation.x += (targetY - group.rotation.x) * 0.035;
-
-            renderer.render(scene, camera);
-        }
-        animate();
-    } catch {
-        // Fallback hero vignette handles styling gracefully when WebGL is unavailable
-    }
-}
-
 /* ---------- Boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
     initPreloader();
@@ -535,10 +423,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initReveals();
     initSpotlightAndTilt();
     initCursor();
-    initTypedRole();
     initMarqueeToggle();
     initContactForm();
-    initHero3D();
 });
 
 /* ---------- Toast & Clipboard ---------- */
