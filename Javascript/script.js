@@ -82,6 +82,30 @@ function initNavigation() {
     onScrollHeader();
     window.addEventListener('scroll', onScrollHeader, { passive: true });
 
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (event) => {
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
+            if (!target) return;
+
+            event.preventDefault();
+            target.scrollIntoView({
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                block: 'start'
+            });
+
+            if (anchor.classList.contains('skip-link')) {
+                target.setAttribute('tabindex', '-1');
+                target.focus({ preventScroll: true });
+            }
+
+            if (window.location.hash) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        });
+    });
+
     const sections = navLinks
         .map((link) => {
             const id = link.getAttribute('href');
