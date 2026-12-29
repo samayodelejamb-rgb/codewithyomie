@@ -179,7 +179,7 @@ function initReveals() {
                 observer.unobserve(entry.target);
             });
         },
-        { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
     );
 
     items.forEach((el) => observer.observe(el));
@@ -284,8 +284,8 @@ function initTypedRole() {
 
     const roles = [
         'Full-Stack Software Developer',
-        'Next.js & Django Engineer',
-        'Founder @ Explore FUNAAB',
+        'Founder @ Explore FUNAAB & BikeBlitz',
+        'Next.js, Django & Drizzle Engineer',
         '300L CS Student @ FUNAAB'
     ];
 
@@ -651,40 +651,81 @@ function initPhotoDeck() {
     stage.addEventListener('click', () => showSlide(index + 1));
 }
 
-/* ---------- Explore FUNAAB Architecture Tabs ---------- */
+/* ---------- Project Mockup Architecture Tabs ---------- */
 function initMockTabs() {
-    const tablist = document.querySelector('.mock__tabs[role="tablist"]');
-    if (!tablist) return;
+    document.querySelectorAll('.mock').forEach((mock) => {
+        const tablist = mock.querySelector('.mock__tabs[role="tablist"]');
+        if (!tablist) return;
 
-    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-    const panels = Array.from(document.querySelectorAll('.mock__panel[role="tabpanel"]'));
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(mock.querySelectorAll('.mock__panel[role="tabpanel"]'));
 
-    function activateTab(tab) {
-        tabs.forEach((t) => {
-            const selected = t === tab;
-            t.setAttribute('aria-selected', String(selected));
-            t.setAttribute('tabindex', selected ? '0' : '-1');
+        function activateTab(tab) {
+            tabs.forEach((t) => {
+                const selected = t === tab;
+                t.setAttribute('aria-selected', String(selected));
+                t.setAttribute('tabindex', selected ? '0' : '-1');
+            });
+            panels.forEach((panel) => {
+                const matches = panel.getAttribute('aria-labelledby') === tab.id;
+                panel.hidden = !matches;
+                if (matches) panel.setAttribute('tabindex', '0');
+                else panel.removeAttribute('tabindex');
+            });
+        }
+
+        tabs.forEach((tab, idx) => {
+            tab.addEventListener('click', () => activateTab(tab));
+            tab.addEventListener('keydown', (e) => {
+                let next = idx;
+                if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+                else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+                else if (e.key === 'Home') next = 0;
+                else if (e.key === 'End') next = tabs.length - 1;
+                else return;
+                e.preventDefault();
+                tabs[next].focus();
+                activateTab(tabs[next]);
+            });
         });
-        panels.forEach((panel) => {
-            const matches = panel.getAttribute('aria-labelledby') === tab.id;
-            panel.hidden = !matches;
-            if (matches) panel.setAttribute('tabindex', '0');
-            else panel.removeAttribute('tabindex');
+    });
+}
+
+/* ---------- Project Category Filters ---------- */
+function initProjectFilters() {
+    const buttons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
+    const items = Array.from(document.querySelectorAll('.project-item[data-category]'));
+    if (!buttons.length || !items.length) return;
+
+    function applyFilter(filter) {
+        buttons.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
+        });
+        items.forEach((item) => {
+            const cats = (item.dataset.category || '').split(/\s+/);
+            const show = filter === 'all' || cats.includes(filter);
+            item.classList.toggle('is-filtered-out', !show);
+            if (show) item.classList.add('is-visible');
         });
     }
 
-    tabs.forEach((tab, idx) => {
-        tab.addEventListener('click', () => activateTab(tab));
-        tab.addEventListener('keydown', (e) => {
-            let next = idx;
-            if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
-            else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
-            else if (e.key === 'Home') next = 0;
-            else if (e.key === 'End') next = tabs.length - 1;
-            else return;
-            e.preventDefault();
-            tabs[next].focus();
-            activateTab(tabs[next]);
+    let activeTransition = null;
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter || 'all';
+            if (btn.getAttribute('aria-pressed') === 'true') return;
+            if (document.startViewTransition && !prefersReducedMotion) {
+                activeTransition?.skipTransition?.();
+                const vt = document.startViewTransition(() => applyFilter(filter));
+                activeTransition = vt;
+                vt.ready.catch(() => {});
+                vt.finished.catch(() => {}).finally(() => {
+                    if (activeTransition === vt) activeTransition = null;
+                });
+            } else {
+                applyFilter(filter);
+            }
         });
     });
 }
@@ -769,6 +810,22 @@ const CASE_STUDIES = {
         links: [
             { label: 'Open Live App', href: 'https://explorefunaab.vercel.app', primary: true },
             { label: 'GitHub Repository', href: 'https://github.com/samayodelejamb-rgb/Explorefunaab', primary: false }
+        ]
+    },
+    bikeblitz: {
+        title: 'BikeBlitz — Campus Delivery & Fintech Logistics',
+        role: 'Founder & Full-Stack Developer · Dec 2026 – Present',
+        summary: 'Multi-role campus courier, vendor marketplace, and errand dispatch platform serving FUNAAB & UNILORIN with Paystack payments, double-entry ledger accounting, and dual-PIN delivery verification.',
+        points: [
+            'Full-Stack Next.js 16.5 & TypeScript App: Built role-specific portals for Students, Campus Vendors, Dispatch Riders, and Admins (/store, /errands, /orders, /vendor, /rider, /admin).',
+            'Database & Auth: Type-safe Drizzle ORM schema on Neon Postgres with Neon Auth (@neon/auth), Jose JWTs, bcryptjs hashing, and Nodemailer email verification.',
+            'Payments & Double-Entry Ledger: Integrated Paystack checkout and transfer payouts tracking order debits, 80% vendor payouts, 70% rider delivery shares, and instant bank cashouts.',
+            'Security & Dispatch: Implemented campus-zone dispatch matching (dispatch.ts, zones.ts), dual-PIN order handoff verification (order-security.ts), and @vercel/functions observability.'
+        ],
+        tags: ['Next.js 16.5', 'React 19', 'TypeScript', 'Drizzle ORM', 'Neon Postgres', 'Paystack', 'Neon Auth', 'Tailwind CSS 4'],
+        links: [
+            { label: 'Open Live App', href: 'https://bikeblitzapp.vercel.app', primary: true },
+            { label: 'GitHub Repository', href: 'https://github.com/samayodelejamb-rgb/bikeblitz', primary: false }
         ]
     },
     fandahom: {
@@ -971,6 +1028,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCopyEmail();
     initPhotoDeck();
     initMockTabs();
+    initProjectFilters();
     initCaseStudies();
     initCommandPalette();
 });

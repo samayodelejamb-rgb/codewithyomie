@@ -3144,3 +3144,176 @@ dialog.modal--cmd {
         border-top: 1px solid var(--border);
     }
 }
+
+/* =========================================================
+   UI Overhaul: Project Filters, View Transitions,
+   Alternating Dual Flagships, BikeBlitz Preview & Badges
+   ========================================================= */
+
+:root {
+    view-transition-name: none;
+}
+
+::view-transition {
+    pointer-events: none;
+}
+
+::view-transition-group(.project-item) {
+    animation-duration: 0.35s;
+    animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.025);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: border-color 0.25s, background-color 0.25s, translate 0.25s var(--ease-out);
+}
+
+.filter-btn:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    translate: 0 -1px;
+}
+
+.filter-btn[aria-pressed="true"],
+.filter-btn[aria-pressed="true"]:hover {
+    color: #03140d;
+    background: var(--gradient);
+    border-color: transparent;
+    font-weight: 600;
+    box-shadow: 0 8px 28px -8px rgba(var(--accent-rgb), 0.55);
+}
+
+.filter-btn[aria-pressed="true"] span,
+.filter-btn[aria-pressed="true"] .filter-count {
+    color: #03140d;
+}
+
+.filter-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    opacity: 0.78;
+}
+
+.project-item {
+    view-transition-class: project-item;
+}
+
+.project-item.is-filtered-out {
+    display: none;
+}
+
+/* Reversed alternating flagship layout (DOM-ordered) */
+.feature--reverse {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.feature--reverse .feature__visual {
+    border-right: 0;
+    border-left: 1px solid var(--border);
+    background:
+        radial-gradient(circle at 70% 25%, rgba(163, 230, 53, 0.16), transparent 52%),
+        radial-gradient(circle at 25% 80%, rgba(var(--accent-rgb), 0.2), transparent 55%),
+        #070b10;
+}
+
+.feature--reverse .mock {
+    transform: rotateX(8deg) rotateY(10deg) rotateZ(-1deg);
+}
+
+.feature--reverse:hover .mock {
+    transform: rotateX(0) rotateY(0) rotateZ(0);
+}
+
+.mock__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #06140e;
+}
+
+.mock__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: scale 0.9s var(--ease-out);
+}
+
+.feature:hover .mock__img img {
+    scale: 1.03;
+}
+
+.feature--reverse .feature__float--2 {
+    bottom: 24px;
+}
+
+.feature--alt-tag {
+    color: #a3e635;
+    border-color: rgba(163, 230, 53, 0.35);
+    background: rgba(163, 230, 53, 0.08);
+}
+
+/* Card & Education polish */
+.card:hover {
+    border-color: rgba(var(--accent-rgb), 0.35);
+    translate: 0 -4px;
+}
+
+.edu__badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.edu__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid rgba(var(--accent-rgb), 0.3);
+    background: rgba(var(--accent-rgb), 0.08);
+    margin-bottom: 8px;
+    width: fit-content;
+}
+
+@media (max-width: 1080px) {
+    .feature--reverse {
+        grid-template-columns: 1fr;
+    }
+
+    .feature--reverse .feature__visual {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+    }
+}
