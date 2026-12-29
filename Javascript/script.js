@@ -1,46 +1,32 @@
 /* =========================================================
-   Code With Yomie — Interactive 3D Hero & Motion System
+   Code With Yomie — Minimalist Interactive Runtime
+   Zero render-blocking preloader · Compositor motion
    ========================================================= */
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-/* ---------- Preloader ---------- */
-function initPreloader() {
-    const preloader = document.getElementById('preloader');
-    const countEl = document.getElementById('preloader-count');
-    const barEl = document.getElementById('preloader-bar');
+/* ---------- Toast & Clipboard ---------- */
+let toastTimer;
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    const text = document.getElementById('toast-text');
+    if (!toast || !text) return;
+    text.textContent = message;
+    toast.classList.add('is-shown');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 2600);
+}
 
-    const finish = () => {
-        document.body.classList.remove('is-loading');
-        document.body.classList.add('is-ready');
-        if (preloader) preloader.classList.add('is-done');
-    };
-
-    if (!preloader || prefersReducedMotion) {
-        finish();
-        return;
+function copyEmailAddress() {
+    const email = 'Samayodelejamb@gmail.com';
+    if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(email).then(
+            () => showToast(`Copied ${email}`),
+            () => showToast(`Email: ${email}`)
+        );
+    } else {
+        showToast(`Email: ${email}`);
     }
-
-    const duration = 680;
-    const start = performance.now();
-
-    function step(now) {
-        const progress = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const val = Math.round(eased * 100);
-
-        if (countEl) countEl.textContent = String(val).padStart(3, '0');
-        if (barEl) barEl.style.scale = `${eased} 1`;
-
-        if (progress < 1) {
-            requestAnimationFrame(step);
-        } else {
-            setTimeout(finish, 120);
-        }
-    }
-
-    requestAnimationFrame(step);
 }
 
 /* ---------- Navigation & Scroll-Spy ---------- */
@@ -149,7 +135,7 @@ function animateCount(el) {
         return;
     }
 
-    const duration = 900;
+    const duration = 700;
     const start = performance.now();
 
     function tick(now) {
@@ -193,135 +179,10 @@ function initReveals() {
                     statsObs.disconnect();
                 });
             },
-            { threshold: 0.4 }
+            { threshold: 0.35 }
         );
         statsObs.observe(statsBlock);
     }
-}
-
-/* ---------- Spotlight Hover & 3D Portrait Tilt ---------- */
-function initSpotlightAndTilt() {
-    if (!isFinePointer) return;
-
-    document.querySelectorAll('.spot').forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-        });
-    });
-
-    if (prefersReducedMotion) return;
-
-    document.querySelectorAll('[data-tilt]').forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const px = (e.clientX - rect.left) / rect.width - 0.5;
-            const py = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.setProperty('--mx', `${((px + 0.5) * 100).toFixed(1)}%`);
-            card.style.setProperty('--my', `${((py + 0.5) * 100).toFixed(1)}%`);
-            card.style.transform = `rotateX(${(-py * 10).toFixed(2)}deg) rotateY(${(px * 12).toFixed(2)}deg)`;
-        });
-
-        card.addEventListener('pointerleave', () => {
-            card.style.transform = 'rotateX(0deg) rotateY(0deg)';
-        });
-    });
-}
-
-/* ---------- Custom Cursor ---------- */
-function initCursor() {
-    if (!isFinePointer || prefersReducedMotion) return;
-
-    const ring = document.querySelector('.cursor');
-    const dot = document.querySelector('.cursor-dot');
-    if (!ring || !dot) return;
-
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
-    let active = false;
-
-    window.addEventListener('pointermove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        dot.style.left = `${mouseX}px`;
-        dot.style.top = `${mouseY}px`;
-        if (!active) {
-            ringX = mouseX;
-            ringY = mouseY;
-            active = true;
-            ring.classList.remove('is-hidden');
-            dot.classList.remove('is-hidden');
-        }
-    });
-
-    document.addEventListener('pointerleave', () => {
-        ring.classList.add('is-hidden');
-        dot.classList.add('is-hidden');
-    });
-
-    document.querySelectorAll('a, button, .chip, .spot').forEach((el) => {
-        el.addEventListener('pointerenter', () => ring.classList.add('is-hover'));
-        el.addEventListener('pointerleave', () => ring.classList.remove('is-hover'));
-    });
-
-    function loop() {
-        ringX += (mouseX - ringX) * 0.16;
-        ringY += (mouseY - ringY) * 0.16;
-        ring.style.left = `${ringX}px`;
-        ring.style.top = `${ringY}px`;
-        requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-}
-
-/* ---------- Typed Role Cycler ---------- */
-function initTypedRole() {
-    const target = document.getElementById('typed-role');
-    if (!target || prefersReducedMotion) return;
-
-    const roles = [
-        'Full-Stack Software Developer',
-        'Founder @ Explore FUNAAB & BikeBlitz',
-        'Next.js, Django & Drizzle Engineer',
-        '300L CS Student @ FUNAAB'
-    ];
-
-    let roleIndex = 0;
-    let charIndex = roles[0].length;
-    let deleting = false;
-
-    function tick() {
-        const current = roles[roleIndex];
-
-        if (!deleting) {
-            charIndex++;
-            target.textContent = current.slice(0, charIndex);
-            if (charIndex === current.length) {
-                deleting = true;
-                setTimeout(tick, 2200);
-                return;
-            }
-            setTimeout(tick, 52);
-        } else {
-            charIndex--;
-            target.textContent = current.slice(0, charIndex);
-            if (charIndex === 0) {
-                deleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                setTimeout(tick, 320);
-                return;
-            }
-            setTimeout(tick, 28);
-        }
-    }
-
-    setTimeout(() => {
-        deleting = true;
-        tick();
-    }, 2400);
 }
 
 /* ---------- Marquee Pause Control (WCAG 2.2.2) ---------- */
@@ -339,6 +200,98 @@ function initMarqueeToggle() {
             icon.className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
         }
     });
+}
+
+/* ---------- Editorial Experience Focus ---------- */
+function initExperienceFocus() {
+    const rows = Array.from(document.querySelectorAll('.exp-list .exp-row'));
+    if (!rows.length) return;
+
+    rows.forEach((row) => {
+        row.addEventListener('pointerenter', () => {
+            rows.forEach((r) => r.classList.remove('is-active'));
+            row.classList.add('is-active');
+        });
+    });
+
+    if (!('IntersectionObserver' in window)) return;
+    const obs = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                rows.forEach((r) => r.classList.remove('is-active'));
+                entry.target.classList.add('is-active');
+            });
+        },
+        { rootMargin: '-32% 0px -48% 0px', threshold: 0.01 }
+    );
+    rows.forEach((row) => obs.observe(row));
+}
+
+/* ---------- Project Category Filters ---------- */
+function initProjectFilters() {
+    const buttons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
+    const items = Array.from(document.querySelectorAll('.project-item[data-category]'));
+    if (!buttons.length || !items.length) return;
+
+    function applyFilter(filter) {
+        buttons.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
+        });
+        items.forEach((item) => {
+            const cats = (item.dataset.category || '').split(/\s+/);
+            const show = filter === 'all' || cats.includes(filter);
+            item.classList.toggle('is-filtered-out', !show);
+            if (show) item.classList.add('is-visible');
+        });
+    }
+
+    let activeTransition = null;
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter || 'all';
+            if (btn.getAttribute('aria-pressed') === 'true') return;
+            if (document.startViewTransition && !prefersReducedMotion) {
+                activeTransition?.skipTransition?.();
+                const vt = document.startViewTransition(() => applyFilter(filter));
+                activeTransition = vt;
+                vt.ready.catch(() => {});
+                vt.finished.catch(() => {}).finally(() => {
+                    if (activeTransition === vt) activeTransition = null;
+                });
+            } else {
+                applyFilter(filter);
+            }
+        });
+    });
+}
+
+/* ---------- About Photo Switcher ---------- */
+function initPhotoDeck() {
+    const stage = document.getElementById('photo-deck');
+    const nextBtn = document.getElementById('deck-next');
+    const captionEl = document.getElementById('deck-caption');
+    const counterEl = document.getElementById('deck-counter');
+    const dots = Array.from(document.querySelectorAll('#deck-dots .deck-dot'));
+    if (!stage) return;
+
+    const slides = Array.from(stage.querySelectorAll('.deck-slide'));
+    if (!slides.length) return;
+    let index = 0;
+
+    function showSlide(nextIdx) {
+        index = (nextIdx + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+        dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+        if (captionEl) captionEl.textContent = slides[index].dataset.caption || '';
+        if (counterEl) {
+            counterEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        }
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', () => showSlide(index + 1));
+    stage.addEventListener('click', () => showSlide(index + 1));
 }
 
 /* ---------- Contact Form (Web3Forms + mailto fallback) ---------- */
@@ -415,153 +368,6 @@ function initContactForm() {
     });
 }
 
-/* ---------- Boot ---------- */
-document.addEventListener('DOMContentLoaded', () => {
-    initPreloader();
-    initNavigation();
-    initScrollProgressFallback();
-    initReveals();
-    initSpotlightAndTilt();
-    initCursor();
-    initMarqueeToggle();
-    initContactForm();
-});
-
-/* ---------- Toast & Clipboard ---------- */
-let toastTimer;
-function showToast(message) {
-    const toast = document.getElementById('toast');
-    const text = document.getElementById('toast-text');
-    if (!toast || !text) return;
-    text.textContent = message;
-    toast.classList.add('is-shown');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 2600);
-}
-
-function copyEmailAddress() {
-    const email = 'Samayodelejamb@gmail.com';
-    if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(email).then(
-            () => showToast(`Copied ${email}`),
-            () => showToast(`Email: ${email}`)
-        );
-    } else {
-        showToast(`Email: ${email}`);
-    }
-}
-
-function initCopyEmail() {
-    const btn = document.getElementById('copy-email');
-    if (btn) btn.addEventListener('click', copyEmailAddress);
-}
-
-/* ---------- Interactive 3D Photo Deck ---------- */
-function initPhotoDeck() {
-    const stage = document.getElementById('photo-deck');
-    const nextBtn = document.getElementById('deck-next');
-    const captionEl = document.getElementById('deck-caption');
-    const counterEl = document.getElementById('deck-counter');
-    const dots = Array.from(document.querySelectorAll('#deck-dots .deck-dot'));
-    if (!stage) return;
-
-    const slides = Array.from(stage.querySelectorAll('.deck-slide'));
-    if (!slides.length) return;
-    let index = 0;
-
-    function showSlide(nextIdx) {
-        index = (nextIdx + slides.length) % slides.length;
-        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
-        dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
-        if (captionEl) captionEl.textContent = slides[index].dataset.caption || '';
-        if (counterEl) {
-            counterEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-        }
-    }
-
-    if (nextBtn) nextBtn.addEventListener('click', () => showSlide(index + 1));
-    stage.addEventListener('click', () => showSlide(index + 1));
-}
-
-/* ---------- Project Mockup Architecture Tabs ---------- */
-function initMockTabs() {
-    document.querySelectorAll('.mock').forEach((mock) => {
-        const tablist = mock.querySelector('.mock__tabs[role="tablist"]');
-        if (!tablist) return;
-
-        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-        const panels = Array.from(mock.querySelectorAll('.mock__panel[role="tabpanel"]'));
-
-        function activateTab(tab) {
-            tabs.forEach((t) => {
-                const selected = t === tab;
-                t.setAttribute('aria-selected', String(selected));
-                t.setAttribute('tabindex', selected ? '0' : '-1');
-            });
-            panels.forEach((panel) => {
-                const matches = panel.getAttribute('aria-labelledby') === tab.id;
-                panel.hidden = !matches;
-                if (matches) panel.setAttribute('tabindex', '0');
-                else panel.removeAttribute('tabindex');
-            });
-        }
-
-        tabs.forEach((tab, idx) => {
-            tab.addEventListener('click', () => activateTab(tab));
-            tab.addEventListener('keydown', (e) => {
-                let next = idx;
-                if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
-                else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
-                else if (e.key === 'Home') next = 0;
-                else if (e.key === 'End') next = tabs.length - 1;
-                else return;
-                e.preventDefault();
-                tabs[next].focus();
-                activateTab(tabs[next]);
-            });
-        });
-    });
-}
-
-/* ---------- Project Category Filters ---------- */
-function initProjectFilters() {
-    const buttons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
-    const items = Array.from(document.querySelectorAll('.project-item[data-category]'));
-    if (!buttons.length || !items.length) return;
-
-    function applyFilter(filter) {
-        buttons.forEach((btn) => {
-            btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
-        });
-        items.forEach((item) => {
-            const cats = (item.dataset.category || '').split(/\s+/);
-            const show = filter === 'all' || cats.includes(filter);
-            item.classList.toggle('is-filtered-out', !show);
-            if (show) item.classList.add('is-visible');
-        });
-    }
-
-    let activeTransition = null;
-
-    buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const filter = btn.dataset.filter || 'all';
-            if (btn.getAttribute('aria-pressed') === 'true') return;
-            if (document.startViewTransition && !prefersReducedMotion) {
-                activeTransition?.skipTransition?.();
-                const vt = document.startViewTransition(() => applyFilter(filter));
-                activeTransition = vt;
-                vt.ready.catch(() => {});
-                vt.finished.catch(() => {}).finally(() => {
-                    if (activeTransition === vt) activeTransition = null;
-                });
-            } else {
-                applyFilter(filter);
-            }
-        });
-    });
-}
-
 /* ---------- Top-Layer Dialog Helpers ---------- */
 let supportsDisplayTransition;
 function canTransitionDisplay() {
@@ -630,13 +436,13 @@ const CASE_STUDIES = {
     explorefunaab: {
         title: 'Explore FUNAAB — Architecture Case Study',
         role: 'Founder & Full-Stack Developer · 2026 – Present',
-        summary: 'A split-tier campus super-app engineered for FUNAAB students, campus vendors, college presidents, and administrators across academics, marketplace, campus navigation, events, and AI assistance.',
+        summary: 'Split-tier campus super-app engineered for FUNAAB students, campus vendors, college presidents, and administrators across academics, marketplace, navigation, events, and AI assistance.',
         points: [
-            'Frontend Tier (Vercel): Next.js 16.3.5 App Router, React 19.2.8, Tailwind CSS 4, Recharts analytics, Lucide icons, and offline/PWA routes.',
+            'Frontend Tier (Vercel): Next.js 16.3.5 App Router, React 19.2.8, Tailwind CSS 4, Recharts analytics, and Lucide icons.',
             'Backend Tier (Render): Modular Django 5 + DRF API (accounts, academics, marketplace, events, places, moderation) with OpenAPI 3 docs via drf-spectacular.',
-            'Authentication & Security: Neon Auth (Managed Better Auth) issuing 15-minute EdDSA JWTs verified statelessly by Django via public JWKS (PyJWT + cryptography), plus 6-digit Email OTP verification.',
-            'Data & Object Storage: 37-table Neon Postgres schema (neon_auth + public) paired with S3-compatible Neon Object Storage using boto3 120s presigned POST uploads and 5-minute presigned GET downloads.',
-            'AI Campus Assistant: Streaming conversational assistant powered by Vercel AI SDK (@ai-sdk/google, @ai-sdk/groq) and Zod schema validation.'
+            'Authentication & Security: Neon Auth (Managed Better Auth) issuing 15-minute EdDSA JWTs verified statelessly via public JWKS (PyJWT + cryptography), plus 6-digit Email OTP verification.',
+            'Data & Object Storage: 37-table Neon Postgres schema paired with S3-compatible Neon Object Storage using boto3 120s presigned POST uploads and 5-minute presigned GET downloads.',
+            'AI Campus Assistant: Streaming conversational assistant powered by Vercel AI SDK and Zod schema validation.'
         ],
         tags: ['Next.js 16', 'React 19', 'Tailwind CSS 4', 'Django 5 / DRF', 'Neon Postgres', 'EdDSA JWT / JWKS', 'boto3 S3', 'Vercel AI SDK'],
         links: [
@@ -649,10 +455,10 @@ const CASE_STUDIES = {
         role: 'Founder & Full-Stack Developer · Dec 2026 – Present',
         summary: 'Multi-role campus courier, vendor marketplace, and errand dispatch platform serving FUNAAB & UNILORIN with Paystack payments, double-entry ledger accounting, and dual-PIN delivery verification.',
         points: [
-            'Full-Stack Next.js 16.5 & TypeScript App: Built role-specific portals for Students, Campus Vendors, Dispatch Riders, and Admins (/store, /errands, /orders, /vendor, /rider, /admin).',
-            'Database & Auth: Type-safe Drizzle ORM schema on Neon Postgres with Neon Auth (@neon/auth), Jose JWTs, bcryptjs hashing, and Nodemailer email verification.',
+            'Full-Stack Next.js 16.5 & TypeScript App: Role-specific portals for Students, Vendors, Riders, and Admins (/store, /errands, /orders, /vendor, /rider, /admin).',
+            'Database & Auth: Type-safe Drizzle ORM schema on Neon Postgres with Neon Auth (@neon/auth), Jose JWTs, bcryptjs hashing, and Nodemailer verification.',
             'Payments & Double-Entry Ledger: Integrated Paystack checkout and transfer payouts tracking order debits, 80% vendor payouts, 70% rider delivery shares, and instant bank cashouts.',
-            'Security & Dispatch: Implemented campus-zone dispatch matching (dispatch.ts, zones.ts), dual-PIN order handoff verification (order-security.ts), and @vercel/functions observability.'
+            'Security & Dispatch: Zone-aware rider matching (dispatch.ts, zones.ts), dual-PIN handoff verification (order-security.ts), and @vercel/functions telemetry.'
         ],
         tags: ['Next.js 16.5', 'React 19', 'TypeScript', 'Drizzle ORM', 'Neon Postgres', 'Paystack', 'Neon Auth', 'Tailwind CSS 4'],
         links: [
@@ -663,11 +469,11 @@ const CASE_STUDIES = {
     fandahom: {
         title: 'FANDAHOM — Frontend Architecture',
         role: 'Frontend Developer & Lead · 2026 – Present',
-        summary: 'Real estate web platform designed to make property discovery, buying, renting, and listing intuitive and responsive across mobile and desktop devices.',
+        summary: 'Real estate web platform making property discovery, buying, renting, and listing fast and responsive across mobile and desktop.',
         points: [
             'Led frontend layout architecture and user-facing property browsing views using semantic HTML5, CSS3, and modular JavaScript.',
             'Implemented interactive listing filtering, search UX, and client-side form handling.',
-            'Managed source code, branching, and continuous MVP refinement through Git and GitHub.'
+            'Managed source code, branching, and continuous MVP refinement in Git & GitHub.'
         ],
         tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI', 'Git & GitHub'],
         links: [
@@ -678,11 +484,11 @@ const CASE_STUDIES = {
     signalloop: {
         title: 'SignalLoop — Team Byteforce Frontend',
         role: 'Frontend Developer (Team Project) · 2026',
-        summary: 'Campus infrastructure issue-reporting platform enabling students to report broken facilities with photos and track fixes while campus admins triage, assign, and resolve incidents.',
+        summary: 'Campus infrastructure issue-reporting platform enabling students to report broken facilities with photos and track fixes while admins triage incidents.',
         points: [
             'Authored the zero-dependency HTML5, CSS3, and vanilla JavaScript frontend client.',
-            'Integrated student registration/login with session-managed JWT authentication against the team’s Flask + PostgreSQL backend.',
-            'Implemented incident reporting forms, photo upload & viewing flows, status tracking, and admin triage interfaces alongside backend teammates.'
+            'Integrated student registration/login with session-managed JWT authentication against the Flask + PostgreSQL backend.',
+            'Implemented incident reporting forms, photo upload & viewing flows, status tracking, and admin triage interfaces.'
         ],
         tags: ['HTML5', 'CSS3', 'Vanilla JS', 'JWT Auth', 'Flask + PostgreSQL API'],
         links: [
@@ -692,11 +498,11 @@ const CASE_STUDIES = {
     coupled: {
         title: 'Coupled — AI-Assisted PCB Design Platform',
         role: 'Frontend & 3D Web Developer · 2026',
-        summary: 'Interactive web application for Coupled (AI-assisted PCB design), showcasing KiCad board placement, rule-compliant routing, and a scroll-choreographed 3D circuit board built in Three.js.',
+        summary: 'Interactive web application for Coupled (AI-assisted PCB design), showcasing KiCad board placement, routing, and a scroll-choreographed Three.js 3D circuit board.',
         points: [
             'Built with React 19, TypeScript, React Router 7, Tailwind CSS 4, and Vite 8.',
-            'Engineered a pinned scroll-choreographed 3D PCB stage (Three.js) loading compact binary board models converted from KiCad VRML via a custom Node conversion pipeline.',
-            'Implemented persistent light/dark theme switching with zero flash on load, plus TypeScript unit tests covering build modes, PCB layout presets, and scroll stages.'
+            'Engineered a pinned scroll-choreographed 3D PCB stage (Three.js) loading compact binary board models converted from KiCad VRML via Node.',
+            'Implemented persistent light/dark theming with zero flash on load, plus TypeScript tests covering build modes and layout presets.'
         ],
         tags: ['React 19', 'TypeScript', 'Three.js', 'Tailwind CSS 4', 'React Router 7', 'Vite'],
         links: [
@@ -706,9 +512,9 @@ const CASE_STUDIES = {
     devconnect: {
         title: 'DevConnect — Developer Showcase Platform',
         role: 'Frontend Developer · 2026',
-        summary: 'A clean community interface where developers can showcase projects, highlight technical skills, and discover collaborators.',
+        summary: 'Clean developer community interface for showcasing software projects, highlighting technical skills, and finding collaborators.',
         points: [
-            'Built responsive profile and project showcase cards using semantic HTML5, modern CSS layout, and JavaScript.',
+            'Built responsive profile and project showcase cards using semantic HTML5, CSS Grid/Flexbox, and JavaScript.',
             'Focused on clean typography, visual hierarchy, and cross-viewport responsiveness.'
         ],
         tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
@@ -750,7 +556,7 @@ function openCaseStudy(key) {
         a.href = lnk.href;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.className = lnk.primary ? 'btn btn--sm btn--primary' : 'link-arrow';
+        a.className = lnk.primary ? 'work-link work-link--primary' : 'work-link';
         a.innerHTML = `<span>${lnk.label}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>`;
         linksEl.appendChild(a);
     });
@@ -767,7 +573,7 @@ function initCaseStudies() {
     });
 }
 
-/* ---------- Command Palette ---------- */
+/* ---------- Command Palette (Ctrl+K) ---------- */
 function initCommandPalette() {
     const dialog = document.getElementById('cmd-dialog');
     const trigger = document.getElementById('cmd-trigger');
@@ -856,38 +662,20 @@ function initCommandPalette() {
     });
 }
 
-/* ---------- Editorial Experience Focus ---------- */
-function initExperienceFocus() {
-    const rows = Array.from(document.querySelectorAll('.exp-list .exp-row'));
-    if (!rows.length) return;
-
-    rows.forEach((row) => {
-        row.addEventListener('pointerenter', () => {
-            rows.forEach((r) => r.classList.remove('is-active'));
-            row.classList.add('is-active');
-        });
-    });
-
-    if (!('IntersectionObserver' in window)) return;
-    const obs = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                rows.forEach((r) => r.classList.remove('is-active'));
-                entry.target.classList.add('is-active');
-            });
-        },
-        { rootMargin: '-32% 0px -48% 0px', threshold: 0.01 }
-    );
-    rows.forEach((row) => obs.observe(row));
-}
-
+/* ---------- Boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
-    initCopyEmail();
-    initPhotoDeck();
-    initMockTabs();
-    initProjectFilters();
+    document.body.classList.add('is-ready');
+    initNavigation();
+    initScrollProgressFallback();
+    initReveals();
+    initMarqueeToggle();
     initExperienceFocus();
+    initProjectFilters();
+    initPhotoDeck();
+    initContactForm();
     initCaseStudies();
     initCommandPalette();
+
+    const copyBtn = document.getElementById('copy-email');
+    if (copyBtn) copyBtn.addEventListener('click', copyEmailAddress);
 });

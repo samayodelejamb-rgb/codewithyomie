@@ -26,40 +26,25 @@
     <title>Samuel Ayodele — Software Developer &amp; Full-Stack Builder</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin>
+    <link rel="preload" as="image" href="Images/hero-samuel.jpg" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
     <link rel="stylesheet" href="Css/index.css">
 </head>
-<body class="is-loading">
+<body>
     <script>
         document.body.classList.add('js');
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.body.classList.remove('is-loading');
-            document.body.classList.add('is-ready');
-        }
     </script>
 
     <a href="#main" class="skip-link">Skip to main content</a>
-
-    <!-- Preloader -->
-    <div class="preloader" id="preloader" aria-hidden="true">
-        <div class="preloader__inner">
-            <div class="preloader__logo">&lt;<span>CodeWithYomie</span> /&gt;</div>
-            <div class="preloader__count" id="preloader-count">000</div>
-            <div class="preloader__bar"><span id="preloader-bar"></span></div>
-        </div>
-    </div>
-
-    <!-- Custom cursor -->
-    <div class="cursor" aria-hidden="true"></div>
-    <div class="cursor-dot" aria-hidden="true"></div>
 
     <!-- Scroll progress -->
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Ambient background -->
     <div class="bg-grid" aria-hidden="true"></div>
-    <div class="bg-noise" aria-hidden="true"></div>
     <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
     <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
 
@@ -520,97 +505,75 @@
             </div>
         </section>
 
-        <!-- Skills Bento -->
+        <!-- Skills: 4-Column Editorial Stack Grid -->
         <section id="skills">
             <div class="container">
                 <div class="folder-head" data-reveal>
                     <div class="folder-head__bar">
-                        <div class="folder-head__tab">
+                        <h2 class="folder-head__tab">
                             <span class="folder-head__num">04</span>
                             <span>Technical Stack</span>
-                        </div>
+                        </h2>
                         <a href="#projects" class="folder-head__link">See in Action <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
                     </div>
-                    <h2 class="section-title">
-                        Tools I ship <span class="muted">production systems with.</span>
-                    </h2>
-                    <p class="section-lead">
-                        A full-stack toolkit spanning modern React/Next.js frontends, Python &amp; Node.js APIs, PostgreSQL databases, and S3-compatible cloud storage.
-                    </p>
                 </div>
 
-                <div class="bento">
-                    <article class="bento__card bento__card--frontend spot" data-reveal>
-                        <div class="bento__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+                <div class="stack-grid">
+                    <article class="stack-col" data-reveal>
+                        <div class="stack-col__eyebrow">UI &amp; Graphics</div>
                         <h3>Frontend Architecture</h3>
-                        <p>Building responsive, accessible interfaces with modern component frameworks, semantic HTML, and expressive CSS.</p>
-                        <div class="chips">
-                            <span class="chip"><img src="https://cdn.simpleicons.org/react/61dafb" alt="">React 19</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/nextdotjs/ffffff" alt="">Next.js 16</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/typescript/3178c6" alt="">TypeScript</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/javascript/f7df1e" alt="">JavaScript (ES6+)</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/threedotjs/ffffff" alt="">Three.js</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/tailwindcss/38bdf8" alt="">Tailwind CSS 4</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/html5/e34f26" alt="">HTML5</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/css/663399" alt="">CSS3</span>
-                            <span class="chip">Recharts</span>
+                        <p>Responsive component interfaces, semantic markup, TypeScript state, and interactive 3D canvases.</p>
+                        <div class="chips chips--clean">
+                            <span class="chip"><img src="https://cdn.simpleicons.org/react/61dafb" width="16" height="16" loading="lazy" alt="">React 19</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/nextdotjs/ffffff" width="16" height="16" loading="lazy" alt="">Next.js 16</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/typescript/3178c6" width="16" height="16" loading="lazy" alt="">TypeScript</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/javascript/f7df1e" width="16" height="16" loading="lazy" alt="">JavaScript</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/threedotjs/ffffff" width="16" height="16" loading="lazy" alt="">Three.js</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/tailwindcss/38bdf8" width="16" height="16" loading="lazy" alt="">Tailwind CSS 4</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/html5/e34f26" width="16" height="16" loading="lazy" alt="">HTML5</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/css/663399" width="16" height="16" loading="lazy" alt="">CSS3</span>
                         </div>
                     </article>
 
-                    <article class="bento__card bento__card--backend spot" data-reveal style="--d: 80">
-                        <div class="bento__icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
-                        <h3>Backend &amp; APIs</h3>
-                        <p>Designing RESTful services, role-based permissions, and OpenAPI schemas.</p>
-                        <div class="chips">
-                            <span class="chip"><img src="https://cdn.simpleicons.org/python/3776ab" alt="">Python</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/django/44b78b" alt="">Django 5 &amp; DRF</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" alt="">Node.js</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/express/ffffff" alt="">Express</span>
+                    <article class="stack-col" data-reveal style="--d: 60">
+                        <div class="stack-col__eyebrow">APIs &amp; Services</div>
+                        <h3>Backend Engineering</h3>
+                        <p>RESTful APIs, role-based access control, schema validation, and clean service modularity.</p>
+                        <div class="chips chips--clean">
+                            <span class="chip"><img src="https://cdn.simpleicons.org/python/3776ab" width="16" height="16" loading="lazy" alt="">Python</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/django/44b78b" width="16" height="16" loading="lazy" alt="">Django 5 &amp; DRF</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" width="16" height="16" loading="lazy" alt="">Node.js</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/express/ffffff" width="16" height="16" loading="lazy" alt="">Express</span>
                             <span class="chip">OpenAPI 3</span>
+                            <span class="chip">Zod</span>
                         </div>
                     </article>
 
-                    <article class="bento__card bento__card--langs spot" data-reveal style="--d: 120">
-                        <div class="bento__icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
-                        <h3>Data, Auth &amp; Payments</h3>
-                        <p>Stateless JWT auth, type-safe Drizzle schemas, Paystack payouts, and S3 storage.</p>
-                        <div class="chips">
-                            <span class="chip"><img src="https://cdn.simpleicons.org/postgresql/4169e1" alt="">Neon Postgres</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/drizzle/c5f74f" alt="">Drizzle ORM</span>
+                    <article class="stack-col" data-reveal style="--d: 120">
+                        <div class="stack-col__eyebrow">Data, Auth &amp; Payments</div>
+                        <h3>Storage &amp; Ledgers</h3>
+                        <p>Relational Postgres schemas, stateless EdDSA JWT auth, Paystack payouts, and S3 uploads.</p>
+                        <div class="chips chips--clean">
+                            <span class="chip"><img src="https://cdn.simpleicons.org/postgresql/4169e1" width="16" height="16" loading="lazy" alt="">Neon Postgres</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/drizzle/c5f74f" width="16" height="16" loading="lazy" alt="">Drizzle ORM</span>
                             <span class="chip">Paystack API</span>
                             <span class="chip">EdDSA JWT / JWKS</span>
-                            <span class="chip">S3 Storage (boto3)</span>
+                            <span class="chip">S3 (boto3)</span>
                             <span class="chip">Vercel AI SDK</span>
                         </div>
                     </article>
 
-                    <article class="bento__card bento__card--tools spot" data-reveal style="--d: 160">
-                        <div class="bento__icon"><i class="fa-solid fa-terminal" aria-hidden="true"></i></div>
-                        <h3>Languages &amp; Workflow</h3>
-                        <p>Version control, deployment pipelines, and multi-language problem solving.</p>
-                        <div class="chips">
-                            <span class="chip"><img src="https://cdn.simpleicons.org/git/f05032" alt="">Git &amp; GitHub</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/php/777bb4" alt="">PHP</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/c/a8b9cc" alt="">C</span>
-                            <span class="chip"><img src="https://cdn.simpleicons.org/vercel/ffffff" alt="">Vercel</span>
+                    <article class="stack-col" data-reveal style="--d: 180">
+                        <div class="stack-col__eyebrow">Tooling &amp; Fundamentals</div>
+                        <h3>Systems &amp; Deploy</h3>
+                        <p>Multi-language fundamentals, version control workflows, and fast cloud deployments.</p>
+                        <div class="chips chips--clean">
+                            <span class="chip"><img src="https://cdn.simpleicons.org/git/f05032" width="16" height="16" loading="lazy" alt="">Git &amp; GitHub</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/php/777bb4" width="16" height="16" loading="lazy" alt="">PHP</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/c/a8b9cc" width="16" height="16" loading="lazy" alt="">C</span>
+                            <span class="chip"><img src="https://cdn.simpleicons.org/vercel/ffffff" width="16" height="16" loading="lazy" alt="">Vercel</span>
                             <span class="chip">Render</span>
-                        </div>
-                    </article>
-
-                    <article class="bento__card bento__card--learning spot" data-reveal style="--d: 200">
-                        <div class="bento__icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
-                        <h3>Systems Mindset</h3>
-                        <div class="code-window" aria-label="Sample architecture specification">
-                            <div class="code-window__bar">
-                                <i></i><i></i><i></i>
-                                <span>stack.config.js</span>
-                            </div>
-                            <pre><code><span class="tok-k">export const</span> <span class="tok-p">stack</span> = {
-  <span class="tok-f">ui</span>: <span class="tok-s">'Next.js 16 + React 19'</span>,
-  <span class="tok-f">api</span>: <span class="tok-s">'Django DRF / Drizzle ORM'</span>,
-  <span class="tok-f">auth</span>: <span class="tok-s">'Neon Auth (EdDSA / jose)'</span>,
-  <span class="tok-f">payments</span>: <span class="tok-s">'Paystack + Ledger'</span>
-};</code></pre>
+                            <span class="chip">Recharts</span>
                         </div>
                     </article>
                 </div>
@@ -622,30 +585,26 @@
             <div class="container">
                 <div class="folder-head" data-reveal>
                     <div class="folder-head__bar">
-                        <div class="folder-head__tab">
+                        <h2 class="folder-head__tab">
                             <span class="folder-head__num">05</span>
                             <span>About Me</span>
-                        </div>
+                        </h2>
                         <a href="#education" class="folder-head__link">Education &amp; CS50 <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
                     </div>
-                    <h2 class="section-title">
-                        The engineer <span class="muted">behind the systems.</span>
-                    </h2>
                 </div>
 
                 <div class="about__grid">
-                    <div class="portrait deck-wrap" data-reveal="left">
-                        <div class="portrait__card" data-tilt>
-                            <div class="portrait__shine" aria-hidden="true"></div>
+                    <div class="portrait deck-wrap" data-reveal>
+                        <div class="portrait__card">
                             <div class="deck-stage" id="photo-deck">
                                 <figure class="deck-slide is-active" data-caption="Product Builder · Abeokuta">
-                                    <img src="Images/about-1.jpg" alt="Samuel Ayodele studio portrait">
+                                    <img src="Images/about-1.jpg" alt="Samuel Ayodele studio portrait" width="715" height="715" loading="lazy">
                                 </figure>
                                 <figure class="deck-slide" data-caption="CS Undergraduate · FUNAAB">
-                                    <img src="Images/about-2.jpg" alt="Samuel Ayodele formal portrait" loading="lazy">
+                                    <img src="Images/about-2.jpg" alt="Samuel Ayodele formal portrait" width="576" height="1024" loading="lazy">
                                 </figure>
                                 <figure class="deck-slide" data-caption="Software Developer · @yomie">
-                                    <img src="Images/about-3.jpg" alt="Samuel Ayodele casual portrait" loading="lazy">
+                                    <img src="Images/about-3.jpg" alt="Samuel Ayodele casual portrait" width="576" height="1024" loading="lazy">
                                 </figure>
                             </div>
                             <div class="portrait__caption">
@@ -654,20 +613,6 @@
                                     <span id="deck-caption">Product Builder · Abeokuta</span>
                                 </div>
                                 <span class="mono">@yomie</span>
-                            </div>
-                            <div class="portrait__badge portrait__badge--1">
-                                <i class="fa-solid fa-server" aria-hidden="true"></i>
-                                <div>
-                                    <strong>Full-Stack</strong>
-                                    <small>Next.js + Django</small>
-                                </div>
-                            </div>
-                            <div class="portrait__badge portrait__badge--2">
-                                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-                                <div>
-                                    <strong>FUNAAB 300L</strong>
-                                    <small>Computer Science</small>
-                                </div>
                             </div>
                         </div>
 
@@ -684,9 +629,9 @@
                         </div>
                     </div>
 
-                    <div class="about__body" data-reveal="right">
+                    <div class="about__body" data-reveal>
                         <p class="lead">
-                            I build practical, full-stack web products that solve <em>real-world problems</em>—from database schemas and auth flows down to responsive interfaces.
+                            I build practical, full-stack web products that solve <em>real-world problems</em>—from database schemas and auth flows down to clean interfaces.
                         </p>
                         <p>
                             Starting in frontend development, I expanded into backend engineering, relational database architecture, payments, cloud storage, and AI integration. I founded and engineered <strong>Explore FUNAAB</strong> and <strong>BikeBlitz</strong>—production multi-role platforms built with Next.js, Django/DRF, Drizzle ORM, Paystack, and Neon Postgres.
@@ -697,7 +642,7 @@
 
                         <div class="stats">
                             <div class="stat">
-                                <div class="stat-num stat__num" data-count="300" data-suffix="L">300L</div>
+                                <div class="stat__num" data-count="300" data-suffix="L">300L</div>
                                 <div class="stat__label">CS @ FUNAAB</div>
                             </div>
                             <div class="stat">
@@ -723,35 +668,28 @@
             <div class="container">
                 <div class="folder-head" data-reveal>
                     <div class="folder-head__bar">
-                        <div class="folder-head__tab">
+                        <h2 class="folder-head__tab">
                             <span class="folder-head__num">06</span>
                             <span>Education</span>
-                        </div>
+                        </h2>
                         <a href="Ayodele_Samuel_Comprehensive_CV.pdf" target="_blank" rel="noopener noreferrer" class="folder-head__link">Comprehensive CV <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                     </div>
-                    <h2 class="section-title">
-                        Academic foundation <span class="muted">&amp; continuous learning.</span>
-                    </h2>
                 </div>
 
                 <div class="edu__grid">
-                    <article class="edu spot" data-reveal>
+                    <article class="edu" data-reveal>
                         <div class="edu__top">
                             <div>
                                 <span class="edu__status"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Active · 300 Level</span>
                                 <h3>B.Sc. Computer Science</h3>
-                                <h4>Federal University of Agriculture, Abeokuta (FUNAAB)</h4>
+                                <p class="edu__org">Federal University of Agriculture, Abeokuta (FUNAAB)</p>
                             </div>
                             <div class="edu__icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
                         </div>
                         <p>
                             300-Level undergraduate focusing on software engineering, algorithms, data structures, database systems, and full-stack web technologies.
                         </p>
-                        <div class="tags">
-                            <span>300 Level</span>
-                            <span>Expected 2028</span>
-                            <span>Abeokuta, Nigeria</span>
-                        </div>
+                        <div class="edu__meta">300 Level · Expected 2028 · Abeokuta, Nigeria</div>
                         <div class="progress">
                             <div class="progress__label">
                                 <span>Degree Progress</span>
@@ -763,24 +701,19 @@
                         </div>
                     </article>
 
-                    <article class="edu spot" data-reveal style="--d: 100">
+                    <article class="edu" data-reveal style="--d: 80">
                         <div class="edu__top">
                             <div>
                                 <span class="edu__status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Completed</span>
                                 <h3>CS50's Introduction to Computer Science</h3>
-                                <h4>Harvard University</h4>
+                                <p class="edu__org">Harvard University</p>
                             </div>
                             <div class="edu__icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></div>
                         </div>
                         <p>
                             Completed computer science coursework strengthening core problem solving across C, Python, SQL, memory, algorithms, data structures, and web development.
                         </p>
-                        <div class="tags">
-                            <span>C</span>
-                            <span>Python</span>
-                            <span>SQL</span>
-                            <span>Algorithms</span>
-                        </div>
+                        <div class="edu__meta">C · Python · SQL · Algorithms · Web Development</div>
                         <div class="progress">
                             <div class="progress__label">
                                 <span>Course Status</span>
@@ -800,79 +733,52 @@
             <div class="container">
                 <div class="folder-head" data-reveal>
                     <div class="folder-head__bar">
-                        <div class="folder-head__tab">
+                        <h2 class="folder-head__tab">
                             <span class="folder-head__num">07</span>
                             <span>Contact</span>
-                        </div>
+                        </h2>
                         <a href="mailto:Samayodelejamb@gmail.com" class="folder-head__link">Direct Email <i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
                     </div>
                 </div>
 
-                <h2 class="contact__big" data-reveal>
-                    Let's build something<br>
-                    <a href="mailto:Samayodelejamb@gmail.com">
-                        <span class="gradient-text">remarkable</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                </h2>
-
                 <div class="contact__grid">
-                    <div class="contact__info" data-reveal="left">
-                        <p>
-                            Open to software engineering internships, frontend &amp; full-stack opportunities, and ambitious product collaborations.
+                    <div class="contact__info" data-reveal>
+                        <p class="contact__lead">
+                            Open to software engineering internships, frontend &amp; full-stack opportunities, and ambitious product builds.
                         </p>
 
-                        <div class="contact-row spot">
-                            <div class="contact-row__icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></div>
-                            <div>
-                                <small>Email</small>
-                                <a href="mailto:Samayodelejamb@gmail.com">Samayodelejamb@gmail.com</a>
+                        <div class="contact-list">
+                            <div class="contact-row">
+                                <div class="contact-row__icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></div>
+                                <div>
+                                    <small>Email</small>
+                                    <a href="mailto:Samayodelejamb@gmail.com">Samayodelejamb@gmail.com</a>
+                                </div>
+                                <button type="button" class="copy-btn" id="copy-email" aria-label="Copy email address">
+                                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                    <span>Copy</span>
+                                </button>
                             </div>
-                            <button type="button" class="copy-btn" id="copy-email" aria-label="Copy email address">
-                                <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                                <span>Copy</span>
-                            </button>
-                        </div>
 
-                        <div class="contact-row spot">
-                            <div class="contact-row__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
-                            <div>
-                                <small>Phone</small>
-                                <a href="tel:+2347079971631">07079971631</a>
+                            <div class="contact-row">
+                                <div class="contact-row__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+                                <div>
+                                    <small>Phone</small>
+                                    <a href="tel:+2347079971631">07079971631</a>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="contact-row spot">
-                            <div class="contact-row__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
-                            <div>
-                                <small>Location</small>
-                                <span>Abeokuta, Ogun State, Nigeria</span>
+                            <div class="contact-row">
+                                <div class="contact-row__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <small>Location</small>
+                                    <span>Abeokuta, Ogun State, Nigeria</span>
+                                </div>
                             </div>
-                        </div>
-
-                        <div class="socials">
-                            <a href="https://github.com/samayodelejamb-rgb" target="_blank" rel="noopener noreferrer" class="social" aria-label="GitHub">
-                                <i class="fa-brands fa-github" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/samuel-ayodele-408a1432b/" target="_blank" rel="noopener noreferrer" class="social" aria-label="LinkedIn">
-                                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://x.com/codewithyomie?s=11" target="_blank" rel="noopener noreferrer" class="social" aria-label="X">
-                                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://www.instagram.com/codewithyomie?evlk=emh1bW5rYTZvMzds&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social" aria-label="Instagram">
-                                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://www.tiktok.com/@codewithyomie?_r=1&_t=ZS-9CA4L1ibIGX" target="_blank" rel="noopener noreferrer" class="social" aria-label="TikTok">
-                                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://www.facebook.com/profile.php?id=61585043084856&mibextid=wwXIfr&mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social" aria-label="Facebook">
-                                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-                            </a>
                         </div>
                     </div>
 
-                    <form class="form spot" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-reveal="right">
+                    <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-reveal>
                         <input type="hidden" name="access_key" id="web3forms-key" value="baad978a-1efe-48be-b223-154dc54e4a64">
                         <input type="hidden" name="from_name" value="Code With Yomie Portfolio">
                         <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off">
@@ -1034,28 +940,28 @@
                     <span class="cmd-item__hint">Samayodelejamb@gmail.com</span>
                 </button>
             </li>
-            <li class="cmd-item" data-search="about bio story funaab jump">
-                <button type="button" data-cmd="jump:#about">
-                    <span class="cmd-item__left"><i class="fa-regular fa-user" aria-hidden="true"></i> Jump to About Me</span>
-                    <span class="cmd-item__hint">#about</span>
-                </button>
-            </li>
-            <li class="cmd-item" data-search="skills stack tech nextjs django">
-                <button type="button" data-cmd="jump:#skills">
-                    <span class="cmd-item__left"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Jump to Tech Stack</span>
-                    <span class="cmd-item__hint">#skills</span>
-                </button>
-            </li>
-            <li class="cmd-item" data-search="projects work explore funaab fandahom signalloop jump">
-                <button type="button" data-cmd="jump:#projects">
-                    <span class="cmd-item__left"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Jump to Projects</span>
-                    <span class="cmd-item__hint">#projects</span>
-                </button>
-            </li>
             <li class="cmd-item" data-search="experience timeline internships">
                 <button type="button" data-cmd="jump:#experience">
                     <span class="cmd-item__left"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Jump to Experience</span>
                     <span class="cmd-item__hint">#experience</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="projects work explore funaab bikeblitz fandahom signalloop coupled jump">
+                <button type="button" data-cmd="jump:#projects">
+                    <span class="cmd-item__left"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Jump to Selected Work</span>
+                    <span class="cmd-item__hint">#projects</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="skills stack tech nextjs django">
+                <button type="button" data-cmd="jump:#skills">
+                    <span class="cmd-item__left"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Jump to Technical Stack</span>
+                    <span class="cmd-item__hint">#skills</span>
+                </button>
+            </li>
+            <li class="cmd-item" data-search="about bio story funaab jump">
+                <button type="button" data-cmd="jump:#about">
+                    <span class="cmd-item__left"><i class="fa-regular fa-user" aria-hidden="true"></i> Jump to About Me</span>
+                    <span class="cmd-item__hint">#about</span>
                 </button>
             </li>
             <li class="cmd-item" data-search="education cs50 harvard funaab degree jump">
