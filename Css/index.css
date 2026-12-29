@@ -606,9 +606,14 @@ ol {
 }
 
 .marquee:hover .marquee__track,
-.marquee:focus-within .marquee__track,
-.marquee.is-paused .marquee__track {
+.marquee:focus-within .marquee__track {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
 }
 
 .marquee__item {
@@ -628,30 +633,6 @@ ol {
   height: 17px;
   flex-shrink: 0;
   opacity: 0.88;
-}
-
-.marquee__toggle {
-  position: absolute;
-  inset-inline-end: 0.85rem;
-  inset-block-start: 50%;
-  transform: translateY(-50%);
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(5, 7, 10, 0.9);
-  color: var(--muted);
-  display: grid;
-  place-items: center;
-  font-size: 0.72rem;
-  cursor: pointer;
-  z-index: 2;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
-}
-
-.marquee__toggle:hover {
-  color: var(--ink);
-  border-color: var(--border-strong);
 }
 
 @keyframes marquee-scroll {

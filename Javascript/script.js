@@ -185,23 +185,6 @@ function initReveals() {
     }
 }
 
-/* ---------- Marquee Pause Control (WCAG 2.2.2) ---------- */
-function initMarqueeToggle() {
-    const marquee = document.getElementById('tech-marquee');
-    const toggle = document.getElementById('marquee-toggle');
-    if (!marquee || !toggle) return;
-
-    const icon = toggle.querySelector('i');
-
-    toggle.addEventListener('click', () => {
-        const paused = marquee.classList.toggle('is-paused');
-        toggle.setAttribute('aria-label', paused ? 'Play technology marquee' : 'Pause technology marquee');
-        if (icon) {
-            icon.className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
-        }
-    });
-}
-
 /* ---------- Editorial Experience Focus ---------- */
 function initExperienceFocus() {
     const rows = Array.from(document.querySelectorAll('.exp-list .exp-row'));
@@ -668,7 +651,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initScrollProgressFallback();
     initReveals();
-    initMarqueeToggle();
     initExperienceFocus();
     initProjectFilters();
     initPhotoDeck();
